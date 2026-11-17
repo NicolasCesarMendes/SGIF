@@ -3,18 +3,74 @@
     ViewData["Publica"] = true;
 }
 
-<section class="px-5 py-20 text-center">
-    <p class="eyebrow">Telemetria ferroviária</p>
-    <h1 class="mx-auto mt-3 max-w-3xl text-4xl leading-[1.15] min-[860px]:text-6xl">Sistema de Gestão Industrial Ferroviário</h1>
-    <p class="mx-auto mt-5 max-w-[720px] text-lg leading-relaxed text-muted">Monitoramento contínuo de locomotivas e vagões para apoiar a manutenção preditiva, reduzindo paradas não planejadas e aumentando a confiabilidade da operação.</p>
-    <a asp-controller="Login" asp-action="LoginExibir" class="btn btn-primary btn-lg mt-8 rounded-full">Abrir painel <partial name="_Icone" model='"arrowRight"' /></a>
-</section>
-
-<section data-vue="landing" class="mx-auto grid w-full max-w-[1440px] flex-1 content-start gap-4 px-5 pb-16 sm:px-8 min-[860px]:grid-cols-3" aria-label="Recursos do SGIF">
-    <article v-for="recurso in recursos" class="card card-border bg-base-100">
-        <div class="card-body">
-            <h2 class="text-2xl">{{ recurso.titulo }}</h2>
-            <p class="text-muted">{{ recurso.texto }}</p>
+<div class="landing">
+    <section class="landing-hero" aria-labelledby="landing-titulo">
+        <div class="landing-conteudo">
+            <p class="eyebrow">Telemetria ferroviária inteligente</p>
+            <h1 id="landing-titulo">Sua operação ferroviária <em>sempre em movimento.</em></h1>
+            <p class="landing-lead">O SGIF reúne dados, alertas e manutenção preditiva em um só lugar para tornar cada viagem mais segura, confiável e eficiente.</p>
+            <div class="landing-acoes">
+                <a asp-controller="Login" asp-action="LoginExibir" class="btn btn-primary btn-lg rounded-full">Acessar o sistema <partial name="_Icone" model='"arrowRight"' /></a>
+                <a href="#como-funciona" class="landing-link">Conheça a solução <span aria-hidden="true">↓</span></a>
+            </div>
+            <dl class="landing-numeros" aria-label="Benefícios do SGIF">
+                <div><dt>Monitoramento</dt><dd>24<span>/7</span></dd></div>
+                <div><dt>Dados integrados</dt><dd>360<span>°</span></dd></div>
+                <div><dt>Visão da frota</dt><dd>1<span> painel</span></dd></div>
+            </dl>
         </div>
-    </article>
-</section>
+        <div class="landing-imagem-wrap">
+            <img class="landing-imagem" src="~/images/trem-telemetria.png" asp-append-version="true" alt="Locomotiva puxando vagões de carga em uma ferrovia" />
+            <div class="landing-status" aria-label="Sistema de telemetria ativo">
+                <span class="landing-status-ponto"></span>
+                <span><strong>Telemetria ativa</strong><small>Monitoramento em tempo real</small></span>
+            </div>
+        </div>
+    </section>
+
+    <section class="landing-intro" aria-labelledby="solucao-titulo">
+        <div>
+            <p class="eyebrow">Uma operação conectada</p>
+            <h2 id="solucao-titulo">Decisões melhores começam com dados que fazem sentido.</h2>
+        </div>
+        <p>Do acompanhamento da frota à priorização de intervenções, o SGIF transforma leituras dos equipamentos em informações claras para a equipe agir no momento certo.</p>
+    </section>
+
+    <section class="landing-recursos" aria-label="Recursos do SGIF">
+        <article class="landing-recurso">
+            <span class="landing-icone" aria-hidden="true">01</span>
+            <h2>Monitoramento contínuo</h2>
+            <p>Acompanhe temperatura e vibração dos componentes da frota com dados atuais e histórico de leituras.</p>
+        </article>
+        <article class="landing-recurso">
+            <span class="landing-icone" aria-hidden="true">02</span>
+            <h2>Alertas que orientam</h2>
+            <p>Identifique condições de atenção e criticidade por severidade, antes que elas afetem a operação.</p>
+        </article>
+        <article class="landing-recurso">
+            <span class="landing-icone" aria-hidden="true">03</span>
+            <h2>Manutenção preditiva</h2>
+            <p>Priorize intervenções pelo risco de falha e reduza paradas não planejadas dos ativos ferroviários.</p>
+        </article>
+    </section>
+
+    <section id="como-funciona" class="landing-processo" aria-labelledby="processo-titulo">
+        <div class="landing-processo-cabecalho">
+            <p class="eyebrow">Do trilho ao painel</p>
+            <h2 id="processo-titulo">Informação para agir no tempo certo.</h2>
+        </div>
+        <ol>
+            <li><span>1</span><div><h3>Coleta</h3><p>Sensores registram dados importantes dos equipamentos.</p></div></li>
+            <li><span>2</span><div><h3>Análise</h3><p>O sistema organiza as leituras e revela tendências.</p></div></li>
+            <li><span>3</span><div><h3>Ação</h3><p>Sua equipe recebe os alertas para atuar com segurança.</p></div></li>
+        </ol>
+    </section>
+
+    <section class="landing-cta" aria-labelledby="cta-titulo">
+        <div>
+            <p class="eyebrow">SGIF</p>
+            <h2 id="cta-titulo">Gestão industrial que acompanha o ritmo da ferrovia.</h2>
+        </div>
+        <a asp-controller="Login" asp-action="LoginExibir" class="btn btn-primary btn-lg rounded-full">Entrar no painel <partial name="_Icone" model='"arrowRight"' /></a>
+    </section>
+</div>

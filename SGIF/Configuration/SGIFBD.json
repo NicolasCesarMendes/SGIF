@@ -4,8 +4,14 @@
 //  }
 //}
 
+//{
+//  "ConnectionStrings": {
+//    "StringConexaoSQLServer": "Data Source=.;Initial Catalog=SGIFBancoDados;Integrated Security=True;TrustServerCertificate=True"
+//  } // nicolas em casa
+//}
+
 {
   "ConnectionStrings": {
-    "StringConexaoSQLServer": "Data Source=.;Initial Catalog=SGIFBancoDados;Integrated Security=True;TrustServerCertificate=True"
-  } // nicolas em casa
+    "StringConexaoSQLServer": "Server=localhost\\SQLEXPRESS;Database=SGIFBancoDados;Trusted_Connection=True;TrustServerCertificate=True"
+  } // Enzo em casa
 }

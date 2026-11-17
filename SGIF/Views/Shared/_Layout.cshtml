@@ -4,6 +4,7 @@
     bool logado = !string.IsNullOrEmpty(nome);
     bool publica = ViewData["Publica"] as bool? ?? false;
     bool semCabecalho = ViewData["SemCabecalho"] as bool? ?? false;
+    bool semRodape = ViewData["SemRodape"] as bool? ?? false;
     string controllerAtual = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
     string actionAtual = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
     var itens = new List<(string Texto, string Controller, string Action, bool Pronto)>
@@ -12,9 +13,7 @@
         ("Frota", "Frota", "FrotaExibir", true),
         ("Alertas", "Alertas", "AlertasExibir", true),
         ("Manutenção", "Manutencao", "ManutencaoExibir", true),
-        ("Relatórios", "Relatorios", "RelatoriosExibir", true),
-        ("Sobre", "Home", "SobreExibir", true),
-        ("Equipe", "Home", "EquipeExibir", true)
+        ("Relatórios", "Relatorios", "RelatoriosExibir", true)
     };
     if (nivel == Usuario.Administrador) { itens.Add(("Usuários", "Usuarios", "UsuariosExibir", true)); }
     bool Ativo(string controller, string acao) =>
@@ -36,6 +35,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/landing.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/landing-ajuste-imagem.css" asp-append-version="true" />
 </head>
 <body class="flex min-h-screen flex-col bg-base-200 font-sans text-base-content">
     <a href="#conteudo" class="sr-only z-[100] rounded-field border border-base-300 bg-base-100 px-4 py-3 focus:not-sr-only focus:absolute focus:left-4 focus:top-4">Pular para o conteúdo</a>
@@ -109,12 +110,23 @@
     <main id="conteudo" tabindex="-1" class="flex flex-1 flex-col">
         @if (publica) { @RenderBody() } else { <div class="pagina">@RenderBody()</div> }
     </main>
-    <footer class="border-t border-base-300 bg-base-300/40 px-5 py-4 text-center">
-        <p class="rodape-texto text-muted">
-            SGIF — Sistema de Gestão Industrial Ferroviário · Projeto Integrador Interdisciplinar 2<br>
-            CST em Análise e Desenvolvimento de Sistemas, SENAI Ribeirão Preto · @DateTime.Now.Year
-        </p>
-    </footer>
+    @if (!semRodape)
+    {
+        <footer class="rodape-site">
+            <div class="rodape-conteudo">
+                <div>
+                    <a asp-controller="Home" asp-action="LandingPageExibir" class="rodape-marca" aria-label="SGIF - início"><span class="text-primary"><partial name="_Icone" model='"train"' /></span> SGIF</a>
+                    <p class="rodape-texto">Sistema de Gestão Industrial Ferroviário · Projeto Integrador Interdisciplinar 2</p>
+                </div>
+                <nav class="rodape-links" aria-label="Informações institucionais">
+                    <a asp-controller="Home" asp-action="SobreExibir">Sobre o projeto</a>
+                    <a asp-controller="Home" asp-action="EquipeExibir">Equipe</a>
+                    @if (publica) { <a asp-controller="Login" asp-action="LoginExibir">Acessar painel</a> }
+                </nav>
+                <p class="rodape-credito">CST em Análise e Desenvolvimento de Sistemas<br />SENAI Ribeirão Preto · @DateTime.Now.Year</p>
+            </div>
+        </footer>
+    }
 
     @if (logado)
     {

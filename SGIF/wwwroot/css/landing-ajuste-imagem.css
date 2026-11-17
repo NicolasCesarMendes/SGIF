@@ -1,0 +1,26 @@
+/* Acabamento visual da landing page sem ampliar ou cortar a locomotiva. */
+.landing-recursos {
+  padding-bottom: 0;
+  background: transparent;
+}
+
+@media (min-width: 861px) {
+  .landing-imagem-wrap {
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    min-height: 635px;
+    margin: 0;
+    overflow: hidden;
+    border-left: 1px solid rgb(255 255 255 / .14);
+    background: linear-gradient(145deg, #18375f, #0d213e);
+    box-shadow: inset 18px 0 40px rgb(6 18 36 / .22);
+  }
+
+  .landing-imagem {
+    height: auto;
+    min-height: 0;
+    object-fit: contain;
+    object-position: center;
+  }
+}
