@@ -1,26 +1,45 @@
-/* Acabamento visual da landing page sem ampliar ou cortar a locomotiva. */
+/* Acabamento visual da landing page: locomotiva no tamanho original, sem fundo azul, com cantos arredondados. */
 .landing-recursos {
-  padding-bottom: 0;
-  background: transparent;
+    padding-bottom: 0;
+    background: transparent;
 }
 
-@media (min-width: 861px) {
-  .landing-imagem-wrap {
-    align-self: stretch;
-    display: flex;
-    align-items: center;
-    min-height: 635px;
-    margin: 0;
-    overflow: hidden;
-    border-left: 1px solid rgb(255 255 255 / .14);
-    background: linear-gradient(145deg, #18375f, #0d213e);
-    box-shadow: inset 18px 0 40px rgb(6 18 36 / .22);
-  }
+/* Celular e tablet: imagem como cartão arredondado abaixo do texto. */
+.landing-imagem-wrap {
+    padding: 0 1.25rem 2.5rem;
+}
 
-  .landing-imagem {
-    height: auto;
-    min-height: 0;
-    object-fit: contain;
-    object-position: center;
-  }
+.landing-imagem {
+    border-radius: 1.25rem;
+    box-shadow: 0 24px 60px -28px rgb(18 42 80 / .5);
+}
+
+@media (min-width: 640px) {
+    .landing-imagem-wrap {
+        padding-right: 2rem;
+        padding-left: 2rem;
+    }
+}
+
+/* Desktop: imagem centralizada na altura do texto, com margem à direita. */
+@media (min-width: 861px) {
+    .landing-imagem-wrap {
+        align-self: center;
+        min-height: 0;
+        margin: 0;
+        padding: 0 3rem 0 0; /* aumente o 3rem para a imagem ficar menor, ou use 0 para encostar na borda */
+        overflow: visible;
+        border: 0;
+        background: none;
+        box-shadow: none;
+    }
+
+    .landing-imagem {
+        display: block;
+        height: auto;
+        min-height: 0;
+        object-fit: contain;
+        object-position: center;
+        border-radius: 1.5rem;
+    }
 }

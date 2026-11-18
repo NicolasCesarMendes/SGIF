@@ -11,7 +11,7 @@
             <p class="landing-lead">O SGIF reúne dados, alertas e manutenção preditiva em um só lugar para tornar cada viagem mais segura, confiável e eficiente.</p>
             <div class="landing-acoes">
                 <a asp-controller="Login" asp-action="LoginExibir" class="btn btn-primary btn-lg rounded-full">Acessar o sistema <partial name="_Icone" model='"arrowRight"' /></a>
-                <a href="#como-funciona" class="landing-link">Conheça a solução <span aria-hidden="true">↓</span></a>
+                <a href="#como-funciona" class="landing-link">Conheça a solução <partial name="_Icone" model='"arrowDown"' /></a>
             </div>
             <dl class="landing-numeros" aria-label="Benefícios do SGIF">
                 <div><dt>Monitoramento</dt><dd>24<span>/7</span></dd></div>
@@ -20,11 +20,7 @@
             </dl>
         </div>
         <div class="landing-imagem-wrap">
-            <img class="landing-imagem" src="~/images/trem-telemetria.png" asp-append-version="true" alt="Locomotiva puxando vagões de carga em uma ferrovia" />
-            <div class="landing-status" aria-label="Sistema de telemetria ativo">
-                <span class="landing-status-ponto"></span>
-                <span><strong>Telemetria ativa</strong><small>Monitoramento em tempo real</small></span>
-            </div>
+            <img class="landing-imagem" src="~/images/trem-telemetria.jpg" asp-append-version="true" alt="Locomotiva puxando vagões de carga em uma ferrovia" />
         </div>
     </section>
 
