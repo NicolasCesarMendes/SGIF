@@ -43,3 +43,13 @@
         border-radius: 1.5rem;
     }
 }
+
+/* Cards "Monitoramento contínuo / Alertas que orientam / Manutenção preditiva": cantos arredondados e espaço entre eles. */
+.landing-recursos {
+    gap: 1rem;
+}
+
+.landing-recurso {
+    border: 1px solid var(--color-base-300);
+    border-radius: 1.25rem;
+}

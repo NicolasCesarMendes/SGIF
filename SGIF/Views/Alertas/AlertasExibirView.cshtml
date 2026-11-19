@@ -6,7 +6,7 @@
 <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
     <h1 class="text-2xl m-0">Alertas</h1>
     <span class="text-muted text-sm">
-        Críticos primeiro; alertas resolvidos ficam no fim da fila.
+        Os alertas são gerados automaticamente pelo sistema a partir das leituras dos sensores. Críticos primeiro; alertas resolvidos ficam no fim da fila.
         <span class="text-muted text-sm" data-vue="atualizacao" data-regiao="regiao-alertas" data-segundos="5">
             <span v-text="status"></span>
             <button type="button" class="btn btn-ghost btn-sm" v-on:click="alternar" v-text="pausado ? 'Retomar' : 'Pausar'">Pausar</button>

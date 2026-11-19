@@ -1,5 +1,6 @@
 @{
     string? nome = Context.Session.GetString("nome");
+    string? emailLogado = Context.Session.GetString("email");
     int.TryParse(Context.Session.GetString("nivelAcesso"), out int nivel);
     bool logado = !string.IsNullOrEmpty(nome);
     bool publica = ViewData["Publica"] as bool? ?? false;
@@ -71,9 +72,15 @@
                         </ul>
                     </nav>
                     <div class="ml-auto hidden shrink-0 items-center gap-4 min-[1120px]:flex">
-                        <a href="#perfil" class="btn btn-ghost btn-circle" aria-label="Abrir perfil de @nome" title="Minha conta" data-modal-url="@Url.Action("Modal", "Conta")" data-modal-grande>
-                            <partial name="_Icone" model='"user"' />
-                        </a>
+                        <div class="flex items-center gap-2">
+                            <div class="max-w-[220px] text-right leading-tight">
+                                <div class="truncate text-sm font-semibold">@nome</div>
+                                @if (!string.IsNullOrEmpty(emailLogado)) { <div class="truncate text-xs text-muted">@emailLogado</div> }
+                            </div>
+                            <a href="#perfil" class="btn btn-ghost btn-circle" aria-label="Abrir perfil de @nome" title="Minha conta" data-modal-url="@Url.Action("Modal", "Conta")" data-modal-grande>
+                                <partial name="_Icone" model='"user"' />
+                            </a>
+                        </div>
                         <form asp-controller="Login" asp-action="SairProcessar" method="post"><button type="submit" class="btn btn-outline rounded-full">Sair</button></form>
                     </div>
                     <details class="dropdown dropdown-end ml-auto min-[1120px]:hidden">
@@ -83,7 +90,7 @@
                             {
                                 <li><a asp-controller="@item.Controller" asp-action="@item.Action" aria-current="@(Ativo(item.Controller, item.Action) ? "page" : null)" class="text-muted aria-[current=page]:bg-base-300/60 aria-[current=page]:font-semibold aria-[current=page]:text-base-content">@item.Texto</a></li>
                             }
-                            <li class="mt-2 border-t border-base-300 px-3 pt-3 text-sm text-muted">@nome · @Usuario.NomePerfil(nivel)</li>
+                            <li class="mt-2 border-t border-base-300 px-3 pt-3 text-sm text-muted">@nome · @Usuario.NomePerfil(nivel)@if (!string.IsNullOrEmpty(emailLogado)) { <br />@emailLogado }</li>
                             <li><a href="#perfil" data-modal-url="@Url.Action("Modal", "Conta")" data-modal-grande><partial name="_Icone" model='"user"' /> Minha conta</a></li>
                             <li><form asp-controller="Login" asp-action="SairProcessar" method="post" class="p-0"><button type="submit" class="w-full px-3 py-2 text-left text-primary underline">Sair</button></form></li>
                         </ul>
@@ -132,7 +139,6 @@
     {
         <dialog class="modal" id="modalForm" aria-label="Formulário">
             <div class="modal-box max-w-2xl p-0" id="modalFormDialog"><div id="modalFormCorpo"></div></div>
-            <form method="dialog" class="modal-backdrop"><button aria-label="Fechar">Fechar</button></form>
         </dialog>
         <dialog class="modal" id="modalConfirmar" aria-labelledby="confirmarTitulo">
             <div class="modal-box max-w-lg"><form id="formConfirmar" method="post">
@@ -141,7 +147,6 @@
                 <div class="alert alert-error mb-4 hidden" id="confirmarErro" role="alert"></div>
                 <div class="flex justify-end gap-2"><button type="button" class="btn btn-ghost" data-modal-close>Cancelar</button><button type="submit" class="btn btn-error">Excluir</button></div>
             </form></div>
-            <form method="dialog" class="modal-backdrop"><button aria-label="Fechar">Fechar</button></form>
         </dialog>
     }
 

@@ -111,6 +111,7 @@ namespace SGIF.Controllers
 
                         HttpContext.Session.SetString("idUsuario", usuario.IdUsuario.ToString());
                         HttpContext.Session.SetString("nome", usuario.Nome);
+                        HttpContext.Session.SetString("email", usuario.Email);
                         HttpContext.Session.SetString("nivelAcesso", usuario.NivelAcesso.ToString());
 
                         // Depois de entrar, vai sempre à Tela Inicial

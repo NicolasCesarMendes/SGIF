@@ -216,9 +216,9 @@ function iniciarModais() {
     }
   });
 
-  [dialogoFormulario, dialogoConfirmacao].forEach((dialogo) => dialogo.addEventListener('click', (evento) => {
-    if (evento.target === dialogo) dialogo.close();
-  }));
+  // O modal fecha apenas no X ou em Cancelar/Fechar (nem clicar fora nem a tecla Esc fecham),
+  // para não perder o que foi digitado ao arrastar uma seleção de texto para fora.
+  [dialogoFormulario, dialogoConfirmacao].forEach((dialogo) => dialogo.addEventListener('cancel', (evento) => evento.preventDefault()));
 
   dialogoFormulario.addEventListener('submit', async (evento) => {
     const form = evento.target.closest('form');
@@ -292,3 +292,15 @@ document.addEventListener('click', (e) => {
   botao.setAttribute('aria-label', mostrar ? 'Ocultar senha' : 'Mostrar senha');
   botao.querySelectorAll(':scope > span').forEach((icone, i) => icone.classList.toggle('hidden', (i === 0) === mostrar));
 });
+
+// Mensagens (toast) ficam sempre acima do rodapé: quando o rodapé aparece na tela, o toast sobe junto.
+function posicionarToasts() {
+  const toast = document.querySelector('.toast');
+  if (!toast) return;
+  const rodape = document.querySelector('.rodape-site');
+  const sobreposicao = rodape ? Math.max(0, window.innerHeight - rodape.getBoundingClientRect().top) : 0;
+  toast.style.bottom = (sobreposicao + 16) + 'px';
+}
+window.addEventListener('scroll', posicionarToasts, { passive: true });
+window.addEventListener('resize', posicionarToasts);
+document.addEventListener('DOMContentLoaded', posicionarToasts);

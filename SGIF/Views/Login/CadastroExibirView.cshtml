@@ -39,7 +39,7 @@
                     <label asp-for="Senha" class="acesso-rotulo">Senha*</label>
                     <div class="input w-full">
                         <span class="text-muted"><partial name="_Icone" model='"lock"' /></span>
-                        <input asp-for="Senha" type="password" class="grow" autocomplete="new-password" placeholder="Mínimo de 6 caracteres" />
+                        <input asp-for="Senha" type="password" maxlength="100" class="grow" autocomplete="new-password" placeholder="Mínimo de 6 caracteres" />
                         <button type="button" class="btn btn-ghost btn-sm btn-square acesso-olho" data-alternar-senha="Senha" aria-label="Mostrar senha" aria-pressed="false">
                             <span><partial name="_Icone" model='"eye"' /></span>
                             <span class="hidden"><partial name="_Icone" model='"eyeOff"' /></span>
@@ -52,7 +52,7 @@
                     <label asp-for="ConfirmarSenha" class="acesso-rotulo">Confirmar senha*</label>
                     <div class="input w-full">
                         <span class="text-muted"><partial name="_Icone" model='"lock"' /></span>
-                        <input asp-for="ConfirmarSenha" type="password" class="grow" autocomplete="new-password" placeholder="Repita a senha" />
+                        <input asp-for="ConfirmarSenha" type="password" maxlength="100" class="grow" autocomplete="new-password" placeholder="Repita a senha" />
                         <button type="button" class="btn btn-ghost btn-sm btn-square acesso-olho" data-alternar-senha="ConfirmarSenha" aria-label="Mostrar senha" aria-pressed="false">
                             <span><partial name="_Icone" model='"eye"' /></span>
                             <span class="hidden"><partial name="_Icone" model='"eyeOff"' /></span>
@@ -64,7 +64,7 @@
                 <button type="submit" class="btn btn-primary mt-6 w-full">Cadastrar <partial name="_Icone" model='"arrowRight"' /></button>
             </form>
 
-            <a asp-controller="Login" asp-action="LoginExibir" class="btn btn-link acesso-link">Já tenho conta</a>
+            <a asp-controller="Login" asp-action="LoginExibir" class="btn btn-outline mt-3 w-full">Já tenho conta</a>
         </div>
     </section>
 </div>

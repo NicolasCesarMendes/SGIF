@@ -20,7 +20,7 @@
 
         <input type="hidden" asp-for="IdSensor" />
 
-        <div class="grid grid-cols-12">
+        <div class="grid grid-cols-12 gap-x-4">
             <div class="col-span-12 sm:col-span-5 mb-3">
                 <label asp-for="Tipo" class="label font-medium text-sm">Tipo</label>
                 <select asp-for="Tipo" class="select w-full">
@@ -72,29 +72,29 @@
         }
 
         <p class="text-muted text-sm mb-2">Faixa de medição do sensor (opcional):</p>
-        <div class="grid grid-cols-12">
+        <div class="grid grid-cols-12 gap-x-4">
             <div class="col-span-12 sm:col-span-6 mb-3">
                 <label asp-for="ValorMinimo" class="label font-medium text-sm">Valor mínimo</label>
-                <input asp-for="ValorMinimo" class="input w-full" inputmode="decimal" placeholder="Exemplo: 0" />
+                <input asp-for="ValorMinimo" class="input w-full" inputmode="decimal" oninput="this.value = this.value.replace(/[^0-9.,-]/g, '')" placeholder="Exemplo: 0" />
                 <span asp-validation-for="ValorMinimo" class="text-error text-sm"></span>
             </div>
             <div class="col-span-12 sm:col-span-6 mb-3">
                 <label asp-for="ValorMaximo" class="label font-medium text-sm">Valor máximo</label>
-                <input asp-for="ValorMaximo" class="input w-full" inputmode="decimal" placeholder="Exemplo: 150" />
+                <input asp-for="ValorMaximo" class="input w-full" inputmode="decimal" oninput="this.value = this.value.replace(/[^0-9.,-]/g, '')" placeholder="Exemplo: 150" />
                 <span asp-validation-for="ValorMaximo" class="text-error text-sm"></span>
             </div>
         </div>
 
         <p class="text-muted text-sm mb-2">Valores a partir dos quais o sistema gera alerta (opcional):</p>
-        <div class="grid grid-cols-12">
+        <div class="grid grid-cols-12 gap-x-4">
             <div class="col-span-12 sm:col-span-6 mb-1">
                 <label asp-for="LimiteAtencao" class="label font-medium text-sm">Limite de atenção</label>
-                <input asp-for="LimiteAtencao" class="input w-full" inputmode="decimal" placeholder="Exemplo: 80" />
+                <input asp-for="LimiteAtencao" class="input w-full" inputmode="decimal" oninput="this.value = this.value.replace(/[^0-9.,-]/g, '')" placeholder="Exemplo: 80" />
                 <span asp-validation-for="LimiteAtencao" class="text-error text-sm"></span>
             </div>
             <div class="col-span-12 sm:col-span-6 mb-1">
                 <label asp-for="LimiteCritico" class="label font-medium text-sm">Limite crítico</label>
-                <input asp-for="LimiteCritico" class="input w-full" inputmode="decimal" placeholder="Exemplo: 100" />
+                <input asp-for="LimiteCritico" class="input w-full" inputmode="decimal" oninput="this.value = this.value.replace(/[^0-9.,-]/g, '')" placeholder="Exemplo: 100" />
                 <span asp-validation-for="LimiteCritico" class="text-error text-sm"></span>
             </div>
         </div>

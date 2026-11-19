@@ -39,7 +39,7 @@
                 <span asp-validation-for="Modelo" class="text-error text-sm"></span>
             </div>
 
-            <div class="grid grid-cols-12">
+            <div class="grid grid-cols-12 gap-x-4">
                 <div class="col-span-12 sm:col-span-8 mb-3">
                     <label asp-for="Fabricante" class="label font-medium text-sm">Fabricante</label>
                     <input asp-for="Fabricante" class="input w-full" maxlength="100" />
@@ -47,7 +47,7 @@
                 </div>
                 <div class="col-span-12 sm:col-span-4 mb-3">
                     <label asp-for="AnoFabricacao" class="label font-medium text-sm">Ano</label>
-                    <input asp-for="AnoFabricacao" type="number" min="1800" max="2100" class="input w-full" />
+                    <input asp-for="AnoFabricacao" type="text" inputmode="numeric" maxlength="4" placeholder="Exemplo: 2015" class="input w-full" oninput="this.value = this.value.replace(/\D/g, '')" />
                     <span asp-validation-for="AnoFabricacao" class="text-error text-sm"></span>
                 </div>
             </div>
@@ -62,7 +62,7 @@
 
             <div class="mb-3">
                 <label asp-for="Capacidade" class="label font-medium text-sm">Capacidade</label>
-                <input asp-for="Capacidade" class="input w-full" inputmode="decimal" placeholder="Exemplo: 50,5" />
+                <input asp-for="Capacidade" class="input w-full" inputmode="decimal" placeholder="Exemplo: 50,5" oninput="this.value = this.value.replace(/[^0-9.,]/g, '')" />
                 <span asp-validation-for="Capacidade" class="text-error text-sm"></span>
             </div>
         }

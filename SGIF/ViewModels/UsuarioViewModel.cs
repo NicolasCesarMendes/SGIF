@@ -29,7 +29,8 @@ namespace SGIF.Models
         public bool Ativo { get; set; } = true;
 
         // Obrigatória ao criar (conferido no controller). Ao editar, vazio = mantém a senha atual.
-        [StringLength(100, MinimumLength = 6, ErrorMessage = "A senha deve ter de 6 a 100 caracteres")]
+        [StringLength(100, MinimumLength = 6, ErrorMessage = "A senha deve ter de 6 a 100 caracteres (máximo de 100)")]
+        [RegularExpression(@"^\S+$", ErrorMessage = "A senha não pode conter espaços")]
         public string? Senha { get; set; }
     }
 
@@ -61,7 +62,8 @@ namespace SGIF.Models
         public string SenhaAtual { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "Informe a nova senha")]
-        [StringLength(100, MinimumLength = 6, ErrorMessage = "A senha deve ter de 6 a 100 caracteres")]
+        [StringLength(100, MinimumLength = 6, ErrorMessage = "A senha deve ter de 6 a 100 caracteres (máximo de 100)")]
+        [RegularExpression(@"^\S+$", ErrorMessage = "A senha não pode conter espaços")]
         public string NovaSenha { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "Confirme a nova senha")]

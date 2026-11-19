@@ -53,6 +53,7 @@ namespace SGIF.Controllers
 
                 _usuarios.AtualizarPerfil(usuario.IdUsuario, nome, vm.Email.Trim());
                 HttpContext.Session.SetString("nome", nome);
+                HttpContext.Session.SetString("email", vm.Email.Trim());
 
                 TempData["Sucesso"] = "Dados atualizados com sucesso.";
                 return Ok();

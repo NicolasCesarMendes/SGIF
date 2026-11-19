@@ -26,7 +26,8 @@ namespace SGIF.Models
         public string Email { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "A senha é obrigatória")]
-        [StringLength(100, MinimumLength = 6, ErrorMessage = "A senha deve ter de 6 a 100 caracteres")]
+        [StringLength(100, MinimumLength = 6, ErrorMessage = "A senha deve ter de 6 a 100 caracteres (máximo de 100)")]
+        [RegularExpression(@"^\S+$", ErrorMessage = "A senha não pode conter espaços")]
         public string Senha { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "Confirme a senha")]

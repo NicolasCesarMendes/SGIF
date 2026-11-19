@@ -31,7 +31,7 @@
                     <label asp-for="Senha" class="acesso-rotulo">Senha*</label>
                     <div class="input w-full">
                         <span class="text-muted"><partial name="_Icone" model='"lock"' /></span>
-                        <input asp-for="Senha" type="password" class="grow" autocomplete="current-password" placeholder="Digite a sua senha" />
+                        <input asp-for="Senha" type="password" maxlength="100" class="grow" autocomplete="current-password" placeholder="Digite a sua senha" />
                         <button type="button" class="btn btn-ghost btn-sm btn-square acesso-olho" data-alternar-senha="Senha" aria-label="Mostrar senha" aria-pressed="false">
                             <span><partial name="_Icone" model='"eye"' /></span>
                             <span class="hidden"><partial name="_Icone" model='"eyeOff"' /></span>
@@ -43,7 +43,7 @@
                 <button type="submit" class="btn btn-primary mt-6 w-full">Entrar <partial name="_Icone" model='"arrowRight"' /></button>
             </form>
 
-            <a asp-controller="Login" asp-action="CadastroExibir" class="btn btn-link acesso-link">Criar uma conta</a>
+            <a asp-controller="Login" asp-action="CadastroExibir" class="btn btn-outline mt-3 w-full">Criar uma conta</a>
         </div>
     </section>
 </div>
