@@ -79,9 +79,12 @@ else
                     <tr>
                         <td>@nomeTipo</td>
                         <td class="font-semibold">@item.Numero</td>
-                        <td>@item.Descricao</td>
-                        <td class="text-muted">@item.Detalhes</td>
-                        <td><span class="badge @classe">@FrotaViewModel.NomeEstado(item.Estado)</span></td>
+                        <td class="max-w-48 truncate" title="@item.Descricao">@item.Descricao</td>
+                        <td>
+                            <button type="button" class="btn btn-sm btn-ghost"
+                                    data-modal-url="@Url.Action("DetalhesAtivo", "Frota", new { tipo = item.Tipo, id = item.Id })">Ver mais</button>
+                        </td>
+                        <td><span class="badge rounded-full whitespace-nowrap @classe">@FrotaViewModel.NomeEstado(item.Estado)</span></td>
                         <td class="text-right text-nowrap">
                             <a class="btn btn-sm btn-outline" asp-controller="Ficha" asp-action="FichaExibir"
                                asp-route-tipo="@item.Tipo" asp-route-id="@item.Id">Ver ficha</a>

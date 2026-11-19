@@ -28,7 +28,7 @@
                     <td>@u.Email</td>
                     <td>@Usuario.NomePerfil(u.NivelAcesso)</td>
                     <td>
-                        <span class="badge @(u.Ativo ? "badge-success" : "badge-ghost")">@(u.Ativo ? "Ativo" : "Inativo")</span>
+                        <span class="badge rounded-full @(u.Ativo ? "badge-success" : "badge-error")">@(u.Ativo ? "Ativo" : "Inativo")</span>
                     </td>
                     <td class="text-right text-nowrap">
                         @if (u.IdUsuario == Model.IdLogado)

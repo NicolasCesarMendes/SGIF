@@ -75,6 +75,43 @@ namespace SGIF.Controllers
             return View("FrotaExibirView", vm);
         }
 
+        // Detalhes de consulta para não expandir a tabela da frota.
+        public IActionResult DetalhesAtivo(string? tipo, int id)
+        {
+            if (id <= 0)
+            {
+                return NotFound("Ativo não encontrado.");
+            }
+
+            if (tipo == "Vagao")
+            {
+                Vagao? v = _vagoes.BuscarPorId(id);
+                if (v == null) return NotFound("Ativo não encontrado. Atualize a página.");
+
+                return PartialView("_DetalhesAtivo", new AtivoDetalheViewModel
+                {
+                    Tipo = "Vagão",
+                    Numero = v.NumeroIdentificacao,
+                    ModeloOuTipo = v.Tipo,
+                    Capacidade = v.Capacidade,
+                    Estado = v.Status
+                });
+            }
+
+            Locomotiva? l = _locomotivas.BuscarPorId(id);
+            if (l == null) return NotFound("Ativo não encontrado. Atualize a página.");
+
+            return PartialView("_DetalhesAtivo", new AtivoDetalheViewModel
+            {
+                Tipo = "Locomotiva",
+                Numero = l.NumeroIdentificacao,
+                ModeloOuTipo = l.Modelo,
+                Fabricante = l.Fabricante,
+                AnoFabricacao = l.AnoFabricacao,
+                Estado = l.Status
+            });
+        }
+
         // Formulário do modal (novo ou edição). Devolve só o HTML do formulário.
         [RequerPerfil(Usuario.Administrador, Usuario.Manutencao)]
         public IActionResult FormAtivo(string? tipo, int? id)

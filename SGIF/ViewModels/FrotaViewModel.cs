@@ -31,6 +31,18 @@ namespace SGIF.Models
         public string Estado { get; set; } = string.Empty;
     }
 
+    // Conteúdo somente de consulta exibido no modal "Ver mais" da frota.
+    public class AtivoDetalheViewModel
+    {
+        public string Tipo { get; set; } = string.Empty;
+        public string Numero { get; set; } = string.Empty;
+        public string ModeloOuTipo { get; set; } = string.Empty;
+        public string? Fabricante { get; set; }
+        public int? AnoFabricacao { get; set; }
+        public decimal? Capacidade { get; set; }
+        public string Estado { get; set; } = string.Empty;
+    }
+
     // Formulário de cadastro/edição (aberto em modal)
     public class AtivoFormViewModel
     {

@@ -6,6 +6,7 @@ namespace SGIF.Models
     {
         [Required(ErrorMessage = "O e-mail é obrigatório")]
         [EmailAddress(ErrorMessage = "Digite um e-mail válido")]
+        [RegularExpression(@"^\S+$", ErrorMessage = "O e-mail não pode conter espaços")]
         public string Email { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "A senha é obrigatória")]
@@ -22,6 +23,7 @@ namespace SGIF.Models
 
         [Required(ErrorMessage = "O e-mail é obrigatório")]
         [EmailAddress(ErrorMessage = "Digite um e-mail válido")]
+        [RegularExpression(@"^\S+$", ErrorMessage = "O e-mail não pode conter espaços")]
         [StringLength(150, ErrorMessage = "Máximo de 150 caracteres")]
         public string Email { get; set; } = string.Empty;
 
