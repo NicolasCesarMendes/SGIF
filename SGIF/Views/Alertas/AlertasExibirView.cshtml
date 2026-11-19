@@ -68,7 +68,7 @@ else
                         <td><span class="badge @classeSituacao">@AlertasViewModel.NomeSituacao(a.Status)</span></td>
                         <td>@a.Responsavel</td>
                         <td class="text-right text-nowrap">
-                            <button type="button" class="btn btn-sm @(Model.PodeAtualizar ?"btn-outline" : "btn-outline")"
+                            <button type="button" class="btn btn-sm @(Model.PodeAtualizar ? "btn-primary" : "btn-outline")"
                                     data-modal-url="@Url.Action("FormAlerta", "Alertas", new { id = a.IdAlerta })" data-modal-grande>
                                 @(Model.PodeAtualizar ? "Atualizar" : "Detalhes")
                             </button>
@@ -80,7 +80,7 @@ else
     </div>
 
     <!-- Paginação -->
-    <div class="flex flex-wrap justify-between items-center gap-2">
+    <div class="mt-4 flex flex-wrap justify-between items-center gap-2">
         <span class="text-muted text-sm">Página @Model.Pagina de @Model.TotalPaginas (@Model.TotalFiltrado alertas)</span>
 
         <div class="join">

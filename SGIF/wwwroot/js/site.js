@@ -149,6 +149,10 @@ const componentes = {
   },
 };
 
+// Register CRUD handlers before mounting optional Vue widgets. If a widget fails
+// during setup, modal forms and confirmation buttons must remain usable.
+iniciarModais();
+
 document.querySelectorAll('[data-vue]').forEach((el) => {
   const { vue, ...props } = el.dataset;
   createApp(componentes[vue], props).mount(el);
@@ -277,7 +281,6 @@ function iniciarFiltrosRelatorio() {
   });
 }
 
-iniciarModais();
 iniciarFiltrosRelatorio();
 
 // Mostrar/ocultar senha: <button data-alternar-senha="IdDoCampo"> com dois <span> (olho aberto e olho cortado)

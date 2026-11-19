@@ -86,14 +86,15 @@ else
                         </td>
                         <td><span class="badge rounded-full whitespace-nowrap @classe">@FrotaViewModel.NomeEstado(item.Estado)</span></td>
                         <td class="text-right text-nowrap">
-                            <a class="btn btn-sm btn-outline" asp-controller="Ficha" asp-action="FichaExibir"
+                            <a class="btn btn-sm btn-primary" asp-controller="Ficha" asp-action="FichaExibir"
                                asp-route-tipo="@item.Tipo" asp-route-id="@item.Id">Ver ficha</a>
 
                             @if (Model.PodeEditar)
                             {
-                                <button type="button" class="btn btn-sm btn-outline"
+                                <button type="button" class="btn btn-sm"
+                                        style="--btn-color: var(--color-warning); --btn-fg: var(--color-warning-content);"
                                         data-modal-url="@Url.Action("FormAtivo", "Frota", new { tipo = item.Tipo, id = item.Id })">Editar</button>
-                                <button type="button" class="btn btn-sm btn-outline btn-error"
+                                <button type="button" class="btn btn-sm btn-error"
                                         data-excluir-url="@Url.Action("Excluir", "Frota", new { tipo = item.Tipo })"
                                         data-excluir-id="@item.Id"
                                         data-excluir-texto="Deseja realmente excluir @nomeTipo @(item.Numero)? Esta ação não pode ser desfeita.">Excluir</button>

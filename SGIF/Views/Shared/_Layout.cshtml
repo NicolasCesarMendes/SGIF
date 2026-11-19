@@ -77,7 +77,7 @@
                                 <div class="truncate text-sm font-semibold">@nome</div>
                                 @if (!string.IsNullOrEmpty(emailLogado)) { <div class="truncate text-xs text-muted">@emailLogado</div> }
                             </div>
-                            <a href="#perfil" class="btn btn-ghost btn-circle" aria-label="Abrir perfil de @nome" title="Minha conta" data-modal-url="@Url.Action("Modal", "Conta")" data-modal-grande>
+                            <a href="#perfil" class="btn btn-primary btn-circle" aria-label="Abrir perfil de @nome" title="Minha conta" data-modal-url="@Url.Action("Modal", "Conta")" data-modal-grande>
                                 <partial name="_Icone" model='"user"' />
                             </a>
                         </div>
