@@ -21,19 +21,19 @@
         <input type="hidden" asp-for="IdUsuario" />
 
         <div class="mb-3">
-            <label asp-for="Nome" class="label font-medium text-sm">Nome</label>
+            <label asp-for="Nome" class="label font-medium text-sm">Nome<span class="text-error" aria-hidden="true"> *</span></label>
             <input asp-for="Nome" class="input w-full" maxlength="200" />
             <span asp-validation-for="Nome" class="text-error text-sm"></span>
         </div>
 
         <div class="mb-3">
-            <label asp-for="Email" class="label font-medium text-sm">E-mail</label>
+            <label asp-for="Email" class="label font-medium text-sm">E-mail<span class="text-error" aria-hidden="true"> *</span></label>
             <input asp-for="Email" type="email" class="input w-full" maxlength="150" />
             <span asp-validation-for="Email" class="text-error text-sm"></span>
         </div>
 
         <div class="mb-3">
-            <label asp-for="NivelAcesso" class="label font-medium text-sm">Perfil</label>
+            <label asp-for="NivelAcesso" class="label font-medium text-sm">Perfil<span class="text-error" aria-hidden="true"> *</span></label>
             <select asp-for="NivelAcesso" class="select w-full">
                 @foreach (int nivel in new[] { Usuario.Funcionario, Usuario.Manutencao, Usuario.Administrador })
                 {
@@ -55,7 +55,7 @@
         }
 
         <div class="mb-1">
-            <label asp-for="Senha" class="label font-medium text-sm">@(novo ? "Senha" : "Nova senha (deixe em branco para manter a atual)")</label>
+            <label asp-for="Senha" class="label font-medium text-sm">@(novo ? "Senha" : "Nova senha (deixe em branco para manter a atual)")@if (novo) { <span class="text-error" aria-hidden="true"> *</span> }</label>
             <input asp-for="Senha" type="password" maxlength="100" class="input w-full" autocomplete="new-password" />
             <span asp-validation-for="Senha" class="text-error text-sm"></span>
         </div>

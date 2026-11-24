@@ -14,40 +14,40 @@
     <div class="space-y-4 p-4">
         <input type="hidden" name="id" value="@a.IdAlerta" />
 
-        <dl class="grid grid-cols-12 mb-3">
-            <dt class="sm:col-span-4">Nível</dt>
-            <dd class="sm:col-span-8"><span class="badge @classeNivel">@AlertasViewModel.NomeNivel(a.Nivel)</span></dd>
+        <dl class="grid grid-cols-12 gap-x-4 gap-y-4 mb-3">
+            <dt class="col-span-12 text-sm text-muted sm:col-span-4">Nível</dt>
+            <dd class="col-span-12 sm:col-span-8"><span class="badge @classeNivel">@AlertasViewModel.NomeNivel(a.Nivel)</span></dd>
 
-            <dt class="sm:col-span-4">Ativo</dt>
-            <dd class="sm:col-span-8">
+            <dt class="col-span-12 text-sm text-muted sm:col-span-4">Ativo</dt>
+            <dd class="col-span-12 sm:col-span-8">
                 <a asp-controller="Ficha" asp-action="FichaExibir" asp-route-tipo="@a.TipoAtivo" asp-route-id="@a.IdAtivo">@a.Ativo</a>
             </dd>
 
-            <dt class="sm:col-span-4">Sensor</dt>
-            <dd class="sm:col-span-8">@a.Sensor</dd>
+            <dt class="col-span-12 text-sm text-muted sm:col-span-4">Sensor</dt>
+            <dd class="col-span-12 sm:col-span-8">@a.Sensor</dd>
 
-            <dt class="sm:col-span-4">Valor lido</dt>
-            <dd class="sm:col-span-8 font-semibold">@a.ValorLido</dd>
+            <dt class="col-span-12 text-sm text-muted sm:col-span-4">Valor lido</dt>
+            <dd class="col-span-12 sm:col-span-8 font-semibold">@a.ValorLido</dd>
 
-            <dt class="sm:col-span-4">Data e hora</dt>
-            <dd class="sm:col-span-8">@a.DataHora</dd>
+            <dt class="col-span-12 text-sm text-muted sm:col-span-4">Data e hora</dt>
+            <dd class="col-span-12 sm:col-span-8">@a.DataHora</dd>
 
-            <dt class="sm:col-span-4">Descrição</dt>
-            <dd class="sm:col-span-8">@a.Descricao</dd>
+            <dt class="col-span-12 text-sm text-muted sm:col-span-4">Descrição</dt>
+            <dd class="col-span-12 sm:col-span-8">@a.Descricao</dd>
 
-            <dt class="sm:col-span-4">Responsável</dt>
-            <dd class="sm:col-span-8">@a.Responsavel</dd>
+            <dt class="col-span-12 text-sm text-muted sm:col-span-4">Responsável</dt>
+            <dd class="col-span-12 sm:col-span-8">@a.Responsavel</dd>
 
             @if (a.DataResolucao != null)
             {
-                <dt class="sm:col-span-4">Resolvido em</dt>
-                <dd class="sm:col-span-8">@a.DataResolucao</dd>
+                <dt class="col-span-12 text-sm text-muted sm:col-span-4">Resolvido em</dt>
+                <dd class="col-span-12 sm:col-span-8">@a.DataResolucao</dd>
             }
         </dl>
 
         @if (Model.PodeAtualizar)
         {
-            <label for="alertaStatus" class="label font-medium text-sm">Situação</label>
+            <label for="alertaStatus" class="label mb-1 font-medium text-sm">Situação</label>
             <select name="status" id="alertaStatus" class="select w-full">
                 @foreach (string situacao in AlertasViewModel.Situacoes)
                 {

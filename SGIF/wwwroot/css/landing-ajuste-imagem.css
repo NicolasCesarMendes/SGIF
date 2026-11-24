@@ -53,3 +53,25 @@
     border: 1px solid var(--color-base-300);
     border-radius: 1.25rem;
 }
+
+/* Botão de tema: mostra a lua no tema claro e o sol no tema escuro. */
+.tema-lua, .tema-sol { display: inline-flex; }
+.tema-sol { display: none; }
+[data-theme="sgif-escuro"] .tema-lua { display: none; }
+[data-theme="sgif-escuro"] .tema-sol { display: inline-flex; }
+
+/* Botão de tema nas telas sem cabeçalho (login e cadastro). */
+.tema-fixo { position: fixed; top: 1rem; right: 1rem; z-index: 50; }
+
+/* Card final da landing: espaço nos lados em telas pequenas (antes encostava nas bordas). */
+.landing-cta { width: calc(100% - 2.5rem); }
+@media (min-width: 640px) { .landing-cta { width: calc(100% - 4rem); } }
+
+/* Nome e e-mail no cabeçalho: só quando há espaço (entre 1120px e 1279px fica só o ícone). */
+.usuario-cabecalho { display: none; }
+@media (min-width: 1280px) { .usuario-cabecalho { display: block; } }
+
+/* "Minha conta": os dois formulários têm alturas diferentes; o botão de cada um vai para o fim da coluna e fica alinhado com o outro. */
+.conta-coluna { display: flex; flex-direction: column; }
+.conta-coluna > form { display: flex; flex: 1; flex-direction: column; }
+.conta-coluna > form > button[type="submit"] { margin-top: auto; align-self: flex-start; }

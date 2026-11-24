@@ -37,12 +37,21 @@
                         }
                         else
                         {
-                            <button type="button" class="btn btn-sm btn-outline"
-                                    data-modal-url="@Url.Action("FormUsuario", "Usuarios", new { id = u.IdUsuario })">Editar</button>
+                            @if (Usuario.EhPadrao(u.IdUsuario))
+                            {
+                                @* Usuários de teste padrão (ids 1, 2 e 3) não podem ser editados *@
+                                <button type="button" class="btn btn-sm btn-outline" disabled
+                                        title="Usuário de teste padrão: não pode ser editado">Editar</button>
+                            }
+                            else
+                            {
+                                <button type="button" class="btn btn-sm btn-outline"
+                                        data-modal-url="@Url.Action("FormUsuario", "Usuarios", new { id = u.IdUsuario })">Editar</button>
+                            }
 
                             @if (Usuario.EhPadrao(u.IdUsuario))
                             {
-                                @* Usuários de teste padrão (ids 1, 2 e 3) não podem ser excluídos *@
+                                @* Também não podem ser excluídos *@
                                 <button type="button" class="btn btn-sm btn-outline btn-error" disabled
                                         title="Usuário de teste padrão: não pode ser excluído">Excluir</button>
                             }

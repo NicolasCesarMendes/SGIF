@@ -24,6 +24,90 @@
         (Papel: "Funcionário da Manutenção", Nivel: "Médio", Descricao: "Acompanha dados e alertas e pode cadastrar, editar e excluir locomotivas, vagões e sensores e tratar alertas, sem acesso à gestão de usuários."),
         (Papel: "Funcionário", Nivel: "Baixo", Descricao: "Consulta as informações de monitoramento dos equipamentos, sem realizar alterações."),
     };
+    // Como o sistema funciona por dentro: tudo o que acontece sozinho e como cada número é calculado.
+    // (Os valores citados são os usados no código: Classes/Telemetria.cs, LimitesPadrao.cs e Analise.cs.)
+    var automaticos = new (string Id, string Titulo, string Intro, string[] Itens)[]
+    {
+        ("origem", "De onde vêm os dados das leituras",
+         "O sistema tem dois modos de origem das leituras, e só um funciona por vez. Administrador e Manutenção alternam entre eles pelo botão do Painel Operacional, sem reiniciar o sistema.",
+         new[]
+         {
+             "Simulação (padrão): enquanto não há sensores reais, um serviço do próprio sistema gera leituras sintéticas. Elas são produzidas por números aleatórios, não vêm de nenhum conjunto de dados real nem de equipamentos.",
+             "A cada 10 segundos o simulador gera uma leitura para cada sensor ativo. O valor \"normal\" fica em torno de 55% do limite crítico do sensor (se não houver limite crítico, usa o de atenção, o máximo da faixa ou 100, nessa ordem), com uma oscilação aleatória de até 3% para cima ou para baixo.",
+             "A cada rodada há 3% de chance de começar um episódio de falha. Durante 4 a 9 rodadas o valor sobe em direção a um alvo sorteado entre o limite de atenção e 110% do limite crítico, e depois volta ao normal. É assim que aparecem alertas de atenção e críticos na simulação.",
+             "O valor sempre respeita a faixa de medição do sensor (mínimo e máximo), quando ela foi informada.",
+             "Arduino (IoT): com a simulação desligada, o sistema lê a porta USB de um Arduino Nano com um sensor de temperatura DS18B20 (em °C) e um sensor de vibração SW-420, que conta pulsos em janelas de cerca de 1 segundo. Cada leitura recebida é gravada no sensor correspondente.",
+             "Qualquer que seja a origem, a leitura passa pelas mesmas regras de alerta e de análise descritas abaixo.",
+         }),
+        ("alertas", "Como os alertas são gerados automaticamente",
+         "Os alertas não são criados por pessoas: nascem sozinhos, a cada leitura gravada.",
+         new[]
+         {
+             "Se o valor lido é maior ou igual ao limite crítico do sensor, o alerta é Crítico. Se é maior ou igual ao limite de atenção, é de Atenção. Abaixo dos dois, a leitura é normal e não gera alerta.",
+             "Para não encher a tela, o sistema não cria outro alerta do mesmo nível para o mesmo sensor enquanto o anterior não estiver Resolvido.",
+             "Sensores inativos não recebem leituras novas, e o histórico deles é mantido.",
+             "Depois de criado, o alerta passa por pessoas: Aberto, Em análise e Resolvido. Quem assume ou resolve o alerta passa a ser o responsável.",
+         }),
+        ("limites", "Limites de alarme preenchidos automaticamente",
+         "Ao cadastrar ou editar um sensor, os limites de atenção e crítico podem ficar em branco. Nesse caso o sistema define os valores sozinho.",
+         new[]
+         {
+             "Se a faixa de medição (mínimo e máximo) foi informada: atenção em 70% e crítico em 90% da faixa. Exemplo: faixa de 0 a 150 resulta em atenção 105 e crítico 135.",
+             "Sem faixa, usa um padrão do tipo de sensor: vibração em mm/s, atenção 4,5 e crítico 7,1 (valores de referência das zonas da norma ISO 10816); temperatura, atenção 80 °C e crítico 100 °C (referência usual para mancais). Para os demais tipos, como a contagem de pulsos, o padrão é 70 e 90, e o ideal é informar os limites.",
+             "Se só um limite foi informado, o outro é calculado a partir dele: a atenção fica 20% abaixo do crítico, ou o crítico fica 25% acima da atenção.",
+             "Esses valores são pontos de partida e devem ser validados com a equipe de manutenção.",
+         }),
+        ("graficos", "Gráficos e períodos",
+         "Os gráficos e o histórico podem ser vistos em quatro períodos: última hora, 24 horas, 7 dias e 30 dias.",
+         new[]
+         {
+             "Para o gráfico não ficar pesado, as leituras são agrupadas em intervalos e cada ponto mostra a média do intervalo: 1 minuto na última hora, 15 minutos em 24 horas, 1 hora em 7 dias e 6 horas em 30 dias.",
+             "No Painel Operacional, o gráfico mostra a média e o máximo de toda a frota, separados por tipo de sensor.",
+             "O Painel, a Ficha do ativo e o plano de Manutenção se atualizam sozinhos a cada poucos segundos, e a atualização pode ser pausada.",
+         }),
+        ("tendencia", "Tendências",
+         "A tendência indica se o valor de um sensor está subindo, descendo ou estável, e estima quando ele pode chegar aos limites.",
+         new[]
+         {
+             "O sistema ajusta uma reta às médias do gráfico (regressão linear pelo método dos mínimos quadrados). São necessários pelo menos 6 pontos.",
+             "A tendência só é considerada quando a reta explica pelo menos 30% da variação dos dados (R² de 0,30) e a mudança no período é relevante: pelo menos 25% do limite de atenção, ou 5% da média quando o sensor não tem limites. Caso contrário, o valor é considerado estável.",
+             "Se o valor está subindo, o sistema calcula em quantas horas ele chegaria ao limite de atenção e ao crítico, mantido o ritmo atual. Não projeta além de 7 dias.",
+         }),
+        ("anomalias", "Leituras fora do padrão (anomalias)",
+         "Uma anomalia é diferente de um alerta: o alerta compara a leitura com os limites cadastrados; a anomalia compara com o próprio histórico do sensor.",
+         new[]
+         {
+             "No período analisado, o sistema calcula a média e o desvio-padrão do sensor e considera fora do padrão a leitura que passa de 3 desvios-padrão da média, para cima ou para baixo.",
+             "É necessário um mínimo de 30 leituras. Mesmo com o equipamento normal, cerca de 1 leitura em cada 370 passa dessa faixa por acaso, e o sistema desconta esse número esperado antes de considerar que há excesso.",
+         }),
+        ("risco", "Risco de falha e plano de Manutenção",
+         "Cada ativo recebe uma pontuação de 0 a 100, somando quatro critérios calculados sobre as últimas 24 horas. Ativos inativos não entram, e o ranking vai do maior para o menor risco.",
+         new[]
+         {
+             "Alertas não resolvidos (até 50 pontos): 15 pontos por alerta crítico (máximo 35) e 5 por alerta de atenção (máximo 15).",
+             "Leitura mais recente (até 20 pontos): 20 se está no nível crítico e 10 se está no de atenção.",
+             "Tendência de alta (até 20 pontos): 20 se a projeção chega ao limite crítico em até 24 horas, 12 em até 72 horas e 6 se for mais longe; se só chega ao limite de atenção em até 24 horas, 8 pontos.",
+             "Anomalias (até 10 pontos): só contam se forem pelo menos 5 e mais que o dobro do esperado por acaso.",
+             "Classificação: 70 pontos ou mais é Crítico, de 40 a 69 é Alto, de 15 a 39 é Médio e abaixo de 15 é Baixo. Cada pontuação mostra os motivos que a formaram.",
+         }),
+        ("relatorios", "Relatórios",
+         "Os relatórios resumem as leituras do período escolhido.",
+         new[]
+         {
+             "Estatísticas por tipo de sensor: quantidade de sensores e de leituras, mínimo, máximo, média e desvio-padrão.",
+             "Comparativo mensal: média e máximo de cada mês e a variação da média em relação ao último mês que teve leituras do mesmo tipo de sensor.",
+             "Alertas do período: total, críticos, de atenção, abertos, em análise e resolvidos.",
+         }),
+        ("seguranca", "Segurança automática",
+         "Algumas proteções funcionam sem ninguém precisar acionar.",
+         new[]
+         {
+             "As senhas são guardadas com hash (PBKDF2 do ASP.NET Core Identity, com sal aleatório): nem o sistema consegue ver a senha original.",
+             "Depois de 5 senhas erradas seguidas para o mesmo e-mail, o login desse e-mail é bloqueado por 15 minutos.",
+             "A sessão expira depois de 30 minutos sem uso, e cada perfil só acessa as telas permitidas a ele.",
+         }),
+    };
+
     var listas = new[] { (Id: "faz", Titulo: "O que o sistema faz", Itens: faz, Cor: "bg-success"), (Id: "nao-faz", Titulo: "O que o sistema não faz", Itens: naoFaz, Cor: "bg-error") };
 }
 
@@ -62,6 +146,31 @@
                 </tbody>
             </table>
         </div>
+    </div>
+</section>
+
+<section class="mt-6 grid grid-cols-1 gap-6" aria-labelledby="titulo-automaticos">
+    <div class="card card-border bg-base-100">
+        <div class="card-body">
+            <h2 id="titulo-automaticos" class="text-[1.4rem]">Como o sistema funciona por dentro</h2>
+            <p class="text-muted">Tudo o que o SGIF faz automaticamente e como cada número é calculado. As regras são simples e explicáveis, para que a equipe consiga justificar cada resultado.</p>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 gap-6">
+        @foreach (var topico in automaticos)
+        {
+            <article class="card card-border bg-base-100" aria-labelledby="titulo-@topico.Id">
+                <div class="card-body">
+                    <h3 id="titulo-@topico.Id" class="text-[1.4rem]">@topico.Titulo</h3>
+                    <p class="text-muted">@topico.Intro</p>
+                    @foreach (string item in topico.Itens)
+                    {
+                        <p class="text-muted">@item</p>
+                    }
+                </div>
+            </article>
+        }
     </div>
 </section>
 

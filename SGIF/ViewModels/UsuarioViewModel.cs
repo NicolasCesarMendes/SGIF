@@ -41,6 +41,7 @@ namespace SGIF.Models
         public PerfilViewModel Perfil { get; set; } = new();
         public SenhaViewModel Senha { get; set; } = new();
         public string NomePerfil { get; set; } = string.Empty;   // só para exibir
+        public bool Protegida { get; set; }                       // usuários de teste padrão (ids 1 a 3): dados e senha não mudam
     }
 
     // Formulário "Meus dados"

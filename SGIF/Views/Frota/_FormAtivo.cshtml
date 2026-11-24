@@ -26,7 +26,7 @@
         <input type="hidden" asp-for="Id" />
 
         <div class="mb-3">
-            <label asp-for="NumeroIdentificacao" class="label font-medium text-sm">Número de identificação</label>
+            <label asp-for="NumeroIdentificacao" class="label font-medium text-sm">Número de identificação<span class="text-error" aria-hidden="true"> *</span></label>
             <input asp-for="NumeroIdentificacao" class="input w-full" maxlength="50" />
             <span asp-validation-for="NumeroIdentificacao" class="text-error text-sm"></span>
         </div>
@@ -68,7 +68,7 @@
         }
 
         <div class="mb-1">
-            <label asp-for="Estado" class="label font-medium text-sm">Estado</label>
+            <label asp-for="Estado" class="label font-medium text-sm">Estado<span class="text-error" aria-hidden="true"> *</span></label>
             <select asp-for="Estado" class="select w-full">
                 @foreach (var estado in FrotaViewModel.Estados)
                 {

@@ -17,17 +17,30 @@
         <div class="alert alert-error">@errosGerais[0].ErrorMessage</div>
     }
 
-    <div class="grid grid-cols-12 gap-4">
-        <div class="col-span-12 lg:col-span-6">
-            <h6 class="mb-3">Meus dados</h6>
-            <partial name="_FormPerfil" model="Model.Perfil" />
-        </div>
+    @if (Model.Protegida)
+    {
+        <div class="alert">Este é um usuário de teste padrão: seus dados e sua senha não podem ser alterados.</div>
+        <dl class="grid grid-cols-12 gap-2">
+            <dt class="col-span-12 text-sm text-muted sm:col-span-3">Nome</dt>
+            <dd class="col-span-12 font-medium sm:col-span-9" v-pre>@Model.Perfil.Nome</dd>
+            <dt class="col-span-12 text-sm text-muted sm:col-span-3">E-mail</dt>
+            <dd class="col-span-12 font-medium sm:col-span-9" v-pre>@Model.Perfil.Email</dd>
+        </dl>
+    }
+    else
+    {
+        <div class="grid grid-cols-12 gap-4">
+            <div class="col-span-12 lg:col-span-6 conta-coluna">
+                <h6 class="mb-3">Meus dados</h6>
+                <partial name="_FormPerfil" model="Model.Perfil" />
+            </div>
 
-        <div class="col-span-12 lg:col-span-6">
-            <h6 class="mb-3">Alterar senha</h6>
-            <partial name="_FormSenha" model="Model.Senha" />
+            <div class="col-span-12 lg:col-span-6 conta-coluna">
+                <h6 class="mb-3">Alterar senha</h6>
+                <partial name="_FormSenha" model="Model.Senha" />
+            </div>
         </div>
-    </div>
+    }
 </div>
 
 <div class="flex justify-end gap-2 border-t border-base-300 p-4">

@@ -27,7 +27,7 @@
 
             <form asp-controller="Login" asp-action="LoginProcessar" method="post">
                 <div class="acesso-campo">
-                    <label asp-for="Email" class="acesso-rotulo">E-mail*</label>
+                    <label asp-for="Email" class="acesso-rotulo">E-mail<span class="text-error" aria-hidden="true">*</span></label>
                     <div class="input w-full">
                         <span class="text-muted"><partial name="_Icone" model='"mail"' /></span>
                         <input asp-for="Email" type="email" class="grow" autocomplete="username" placeholder="Digite o seu e-mail" />
@@ -36,7 +36,7 @@
                 </div>
 
                 <div class="acesso-campo">
-                    <label asp-for="Senha" class="acesso-rotulo">Senha*</label>
+                    <label asp-for="Senha" class="acesso-rotulo">Senha<span class="text-error" aria-hidden="true">*</span></label>
                     <div class="input w-full">
                         <span class="text-muted"><partial name="_Icone" model='"lock"' /></span>
                         <input asp-for="Senha" type="password" maxlength="100" class="grow" autocomplete="current-password" placeholder="Digite a sua senha" />

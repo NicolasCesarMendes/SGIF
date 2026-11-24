@@ -18,6 +18,8 @@ namespace SGIF.Controllers
             _usuarios = usuarios;
         }
 
+        private const string MensagemPadrao = "Este é um usuário de teste padrão: seus dados e sua senha não podem ser alterados.";
+
         // Conteúdo do modal (dois formulários: dados e senha)
         public IActionResult Modal()
         {
@@ -40,6 +42,11 @@ namespace SGIF.Controllers
             if (usuario == null)
             {
                 return RedirectToAction("LoginExibir", "Login");
+            }
+
+            if (Usuario.EhPadrao(usuario.IdUsuario))
+            {
+                return Conflict(MensagemPadrao);
             }
 
             if (!ModelState.IsValid)
@@ -80,6 +87,11 @@ namespace SGIF.Controllers
             if (usuario == null)
             {
                 return RedirectToAction("LoginExibir", "Login");
+            }
+
+            if (Usuario.EhPadrao(usuario.IdUsuario))
+            {
+                return Conflict(MensagemPadrao);
             }
 
             var hasher = new PasswordHasher<Usuario>();
@@ -131,7 +143,8 @@ namespace SGIF.Controllers
             return new ContaViewModel
             {
                 Perfil = new PerfilViewModel { Nome = usuario.Nome, Email = usuario.Email },
-                NomePerfil = Usuario.NomePerfil(usuario.NivelAcesso)
+                NomePerfil = Usuario.NomePerfil(usuario.NivelAcesso),
+                Protegida = Usuario.EhPadrao(usuario.IdUsuario)
             };
         }
 

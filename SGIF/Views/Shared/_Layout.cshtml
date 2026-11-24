@@ -35,12 +35,29 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    @* Aplica o tema salvo (ou o do sistema) antes de desenhar a página, para não piscar *@
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem('sgif-tema');
+                if (t !== 'sgif' && t !== 'sgif-escuro') {
+                    t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'sgif-escuro' : 'sgif';
+                }
+                document.documentElement.setAttribute('data-theme', t);
+            } catch (e) { }
+        })();
+    </script>
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/landing.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/landing-ajuste-imagem.css" asp-append-version="true" />
 </head>
 <body class="flex min-h-screen flex-col bg-base-200 font-sans text-base-content">
     <a href="#conteudo" class="sr-only z-[100] rounded-field border border-base-300 bg-base-100 px-4 py-3 focus:not-sr-only focus:absolute focus:left-4 focus:top-4">Pular para o conteúdo</a>
+
+    @if (semCabecalho)
+    {
+        <div class="tema-fixo"><button type="button" class="btn btn-outline bg-base-100 btn-circle" data-alternar-tema aria-label="Alternar entre tema claro e escuro" title="Alternar tema"><span class="tema-lua"><partial name="_Icone" model='"moon"' /></span><span class="tema-sol"><partial name="_Icone" model='"sun"' /></span></button></div>
+    }
 
     @if (!semCabecalho)
     {
@@ -51,7 +68,10 @@
                     <a asp-controller="Home" asp-action="LandingPageExibir" class="flex items-center gap-2.5 font-serif text-xl" aria-label="SGIF - início">
                         <span class="text-primary"><partial name="_Icone" model='"train"' /></span>SGIF
                     </a>
-                    <a asp-controller="Login" asp-action="LoginExibir" class="btn btn-primary rounded-full">Abrir painel</a>
+                    <div class="flex items-center gap-2">
+                        <button type="button" class="btn btn-ghost btn-circle" data-alternar-tema aria-label="Alternar entre tema claro e escuro" title="Alternar tema"><span class="tema-lua"><partial name="_Icone" model='"moon"' /></span><span class="tema-sol"><partial name="_Icone" model='"sun"' /></span></button>
+                        <a asp-controller="Login" asp-action="LoginExibir" class="btn btn-primary rounded-full">Abrir painel</a>
+                    </div>
                 </div>
             </header>
         }
@@ -73,7 +93,7 @@
                     </nav>
                     <div class="ml-auto hidden shrink-0 items-center gap-4 min-[1120px]:flex">
                         <div class="flex items-center gap-2">
-                            <div class="max-w-[220px] text-right leading-tight">
+                            <div class="usuario-cabecalho max-w-[220px] text-right leading-tight">
                                 <div class="truncate text-sm font-semibold">@nome</div>
                                 @if (!string.IsNullOrEmpty(emailLogado)) { <div class="truncate text-xs text-muted">@emailLogado</div> }
                             </div>
@@ -81,6 +101,7 @@
                                 <partial name="_Icone" model='"user"' />
                             </a>
                         </div>
+                        <button type="button" class="btn btn-ghost btn-circle" data-alternar-tema aria-label="Alternar entre tema claro e escuro" title="Alternar tema"><span class="tema-lua"><partial name="_Icone" model='"moon"' /></span><span class="tema-sol"><partial name="_Icone" model='"sun"' /></span></button>
                         <form asp-controller="Login" asp-action="SairProcessar" method="post"><button type="submit" class="btn btn-outline rounded-full">Sair</button></form>
                     </div>
                     <details class="dropdown dropdown-end ml-auto min-[1120px]:hidden">
@@ -92,6 +113,7 @@
                             }
                             <li class="mt-2 border-t border-base-300 px-3 pt-3 text-sm text-muted">@nome · @Usuario.NomePerfil(nivel)@if (!string.IsNullOrEmpty(emailLogado)) { <br />@emailLogado }</li>
                             <li><a href="#perfil" data-modal-url="@Url.Action("Modal", "Conta")" data-modal-grande><partial name="_Icone" model='"user"' /> Minha conta</a></li>
+                            <li><button type="button" data-alternar-tema><span class="tema-lua"><partial name="_Icone" model='"moon"' /></span><span class="tema-sol"><partial name="_Icone" model='"sun"' /></span> Alternar tema</button></li>
                             <li><form asp-controller="Login" asp-action="SairProcessar" method="post" class="p-0"><button type="submit" class="w-full px-3 py-2 text-left text-primary underline">Sair</button></form></li>
                         </ul>
                     </details>

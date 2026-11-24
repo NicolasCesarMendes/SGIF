@@ -330,3 +330,12 @@ function posicionarToasts() {
 window.addEventListener('scroll', posicionarToasts, { passive: true });
 window.addEventListener('resize', posicionarToasts);
 document.addEventListener('DOMContentLoaded', posicionarToasts);
+
+// Botão de tema: alterna entre claro (sgif) e escuro (sgif-escuro) e lembra a escolha neste navegador.
+document.addEventListener('click', (evento) => {
+  const botao = evento.target.closest('[data-alternar-tema]');
+  if (!botao) return;
+  const novo = document.documentElement.getAttribute('data-theme') === 'sgif-escuro' ? 'sgif' : 'sgif-escuro';
+  document.documentElement.setAttribute('data-theme', novo);
+  try { localStorage.setItem('sgif-tema', novo); } catch (e) { /* sem armazenamento: vale só nesta página */ }
+});

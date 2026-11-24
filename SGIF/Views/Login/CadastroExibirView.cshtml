@@ -18,7 +18,7 @@
 
             <form asp-controller="Login" asp-action="CadastrarProcessar" method="post">
                 <div class="acesso-campo">
-                    <label asp-for="Nome" class="acesso-rotulo">Nome*</label>
+                    <label asp-for="Nome" class="acesso-rotulo">Nome<span class="text-error" aria-hidden="true">*</span></label>
                     <div class="input w-full">
                         <span class="text-muted"><partial name="_Icone" model='"user"' /></span>
                         <input asp-for="Nome" autocomplete="name" maxlength="200" class="grow" placeholder="Digite o seu nome" />
@@ -27,7 +27,7 @@
                 </div>
 
                 <div class="acesso-campo">
-                    <label asp-for="Email" class="acesso-rotulo">E-mail*</label>
+                    <label asp-for="Email" class="acesso-rotulo">E-mail<span class="text-error" aria-hidden="true">*</span></label>
                     <div class="input w-full">
                         <span class="text-muted"><partial name="_Icone" model='"mail"' /></span>
                         <input asp-for="Email" type="email" autocomplete="username" maxlength="150" class="grow" placeholder="Digite o seu e-mail" />
@@ -36,7 +36,7 @@
                 </div>
 
                 <div class="acesso-campo">
-                    <label asp-for="Senha" class="acesso-rotulo">Senha*</label>
+                    <label asp-for="Senha" class="acesso-rotulo">Senha<span class="text-error" aria-hidden="true">*</span></label>
                     <div class="input w-full">
                         <span class="text-muted"><partial name="_Icone" model='"lock"' /></span>
                         <input asp-for="Senha" type="password" maxlength="100" class="grow" autocomplete="new-password" placeholder="Mínimo de 8 caracteres" />
@@ -49,7 +49,7 @@
                 </div>
 
                 <div class="acesso-campo">
-                    <label asp-for="ConfirmarSenha" class="acesso-rotulo">Confirmar senha*</label>
+                    <label asp-for="ConfirmarSenha" class="acesso-rotulo">Confirmar senha<span class="text-error" aria-hidden="true">*</span></label>
                     <div class="input w-full">
                         <span class="text-muted"><partial name="_Icone" model='"lock"' /></span>
                         <input asp-for="ConfirmarSenha" type="password" maxlength="100" class="grow" autocomplete="new-password" placeholder="Repita a senha" />

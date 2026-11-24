@@ -2,19 +2,19 @@
 
 <form asp-controller="Conta" asp-action="AlterarSenhaProcessar" method="post">
     <div class="mb-3">
-        <label asp-for="SenhaAtual" class="label font-medium text-sm">Senha atual</label>
+        <label asp-for="SenhaAtual" class="label font-medium text-sm">Senha atual<span class="text-error" aria-hidden="true"> *</span></label>
         <input asp-for="SenhaAtual" type="password" maxlength="100" class="input w-full" autocomplete="current-password" />
         <span asp-validation-for="SenhaAtual" class="text-error text-sm"></span>
     </div>
 
     <div class="mb-3">
-        <label asp-for="NovaSenha" class="label font-medium text-sm">Nova senha</label>
+        <label asp-for="NovaSenha" class="label font-medium text-sm">Nova senha<span class="text-error" aria-hidden="true"> *</span></label>
         <input asp-for="NovaSenha" type="password" maxlength="100" class="input w-full" autocomplete="new-password" />
         <span asp-validation-for="NovaSenha" class="text-error text-sm"></span>
     </div>
 
     <div class="mb-3">
-        <label asp-for="ConfirmarNovaSenha" class="label font-medium text-sm">Confirmar nova senha</label>
+        <label asp-for="ConfirmarNovaSenha" class="label font-medium text-sm">Confirmar nova senha<span class="text-error" aria-hidden="true"> *</span></label>
         <input asp-for="ConfirmarNovaSenha" type="password" maxlength="100" class="input w-full" autocomplete="new-password" />
         <span asp-validation-for="ConfirmarNovaSenha" class="text-error text-sm"></span>
     </div>

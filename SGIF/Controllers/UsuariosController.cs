@@ -12,6 +12,7 @@ namespace SGIF.Controllers
     [RequerPerfil(Usuario.Administrador)]
     public class UsuariosController : Controller
     {
+        private const string MensagemPadrao = "Este é um usuário de teste padrão e não pode ser editado.";
         private const string MensagemPropriaConta = "Para alterar os seus próprios dados, use Minha conta.";
 
         private readonly Usuarios _usuarios;
@@ -40,6 +41,11 @@ namespace SGIF.Controllers
 
             if (id.HasValue && id.Value > 0)
             {
+                if (Usuario.EhPadrao(id.Value))
+                {
+                    return Conflict(MensagemPadrao);
+                }
+
                 if (id.Value == IdLogado())
                 {
                     return Conflict(MensagemPropriaConta);
@@ -68,6 +74,11 @@ namespace SGIF.Controllers
         public IActionResult Salvar(UsuarioFormViewModel vm)
         {
             bool novo = vm.IdUsuario == 0;
+
+            if (!novo && Usuario.EhPadrao(vm.IdUsuario))
+            {
+                return Conflict(MensagemPadrao);
+            }
 
             if (!novo && vm.IdUsuario == IdLogado())
             {
