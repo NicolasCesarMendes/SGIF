@@ -11,10 +11,12 @@ namespace SGIF.Controllers
     public class LoginController : Controller
     {
         private readonly Usuarios _usuarios;
+        private readonly BloqueioLogin _bloqueio;
 
-        public LoginController(Usuarios usuarios)
+        public LoginController(Usuarios usuarios, BloqueioLogin bloqueio)
         {
             _usuarios = usuarios;
+            _bloqueio = bloqueio;
         }
 
         public IActionResult LoginExibir()
@@ -88,6 +90,13 @@ namespace SGIF.Controllers
                 return View("LoginExibirView", vm);
             }
 
+            // Muitas senhas erradas seguidas: bloqueia o e-mail por alguns minutos (mesmo com a senha certa)
+            if (_bloqueio.EstaBloqueado(vm.Email, out int minutos))
+            {
+                ViewBag.Erro = "Muitas tentativas de login. Tente novamente em " + minutos + (minutos == 1 ? " minuto." : " minutos.");
+                return View("LoginExibirView", vm);
+            }
+
             try
             {
                 Usuario? usuario = _usuarios.BuscarPorEmail(vm.Email);
@@ -101,6 +110,8 @@ namespace SGIF.Controllers
                     if (resultado == PasswordVerificationResult.Success ||
                         resultado == PasswordVerificationResult.SuccessRehashNeeded)
                     {
+                        _bloqueio.Limpar(vm.Email);
+
                         // Senha certa, mas a conta foi desativada: mensagem própria.
                         // (Só aparece com a senha correta, para não revelar quais e-mails existem.)
                         if (!usuario.Ativo)
@@ -118,6 +129,9 @@ namespace SGIF.Controllers
                         return RedirectToAction("PainelOperacionalExibir", "Home");
                     }
                 }
+
+                // Conta a falha (vale também para e-mail inexistente, para não revelar quem tem conta)
+                _bloqueio.RegistrarFalha(vm.Email);
 
                 // Mesma mensagem para e-mail inexistente ou senha errada
                 ViewBag.Erro = "E-mail ou senha inválidos.";

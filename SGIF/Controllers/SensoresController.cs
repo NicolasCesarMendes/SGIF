@@ -78,13 +78,13 @@ namespace SGIF.Controllers
                         return ErroGeral(vm, "Sensor não encontrado. Atualize a página.");
                     }
 
-                    TempData["Sucesso"] = "Sensor atualizado com sucesso.";
+                    TempData["Sucesso"] = "Sensor atualizado com sucesso." + MensagemLimites();
                 }
                 else
                 {
                     _sensores.Inserir(sensor);
 
-                    TempData["Sucesso"] = "Sensor cadastrado com sucesso.";
+                    TempData["Sucesso"] = "Sensor cadastrado com sucesso." + MensagemLimites();
                 }
 
                 return Ok();
@@ -123,6 +123,16 @@ namespace SGIF.Controllers
         }
 
         // ---------- Auxiliares ----------
+
+        private string MensagemLimites()
+        {
+            return _limitesDefinidosAutomaticamente
+                ? " Os limites de alarme vazios foram definidos automaticamente."
+                : "";
+        }
+
+        // Indica se, no último Salvar, algum limite de alarme foi preenchido automaticamente
+        private bool _limitesDefinidosAutomaticamente;
 
         // Valida o formulário e devolve o Sensor pronto para gravar (ou null, com os erros no ModelState)
         private Sensor? MontarSensor(SensorFormViewModel vm)
@@ -193,6 +203,9 @@ namespace SGIF.Controllers
             {
                 return null;
             }
+
+            // Limites vazios: o sistema define sozinho (faixa de medição ou padrão do tipo de sensor)
+            _limitesDefinidosAutomaticamente = LimitesPadrao.Completar(vm.Tipo!, minimo, maximo, ref atencao, ref critico);
 
             return new Sensor
             {

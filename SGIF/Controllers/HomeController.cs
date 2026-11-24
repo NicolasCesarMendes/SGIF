@@ -12,9 +12,11 @@ namespace SGIF.Controllers
         private readonly Vagoes _vagoes;
         private readonly Alertas _alertas;
         private readonly AnaliseSensores _analise;
+        private readonly ModoSimulacao _modo;
 
-        public HomeController(Locomotivas locomotivas, Vagoes vagoes, Alertas alertas, AnaliseSensores analise)
+        public HomeController(Locomotivas locomotivas, Vagoes vagoes, Alertas alertas, AnaliseSensores analise, ModoSimulacao modo)
         {
+            _modo = modo;
             _locomotivas = locomotivas;
             _vagoes = vagoes;
             _alertas = alertas;
@@ -42,7 +44,9 @@ namespace SGIF.Controllers
                 TotalVagoes = vagoes.Count,
                 EmManutencao = locomotivas.Count(l => l.Status == "Em manutencao") + vagoes.Count(v => v.Status == "Em manutencao"),
                 AlertasCriticos = abertos.GetValueOrDefault("Critico"),
-                AlertasAtencao = abertos.GetValueOrDefault("Atencao")
+                AlertasAtencao = abertos.GetValueOrDefault("Atencao"),
+                SimulacaoLigada = _modo.Ativo,
+                PodeAlternarSimulacao = PodeAlternarSimulacao()
             };
 
             foreach (AtivoAtencao a in _alertas.ListarAtivosEmAtencao(5))
@@ -65,6 +69,27 @@ namespace SGIF.Controllers
             }
 
             return View("PainelOperacionalExibirView", vm);
+        }
+
+        // Liga/desliga a simulação. Ligada: só o simulador gera leituras. Desligada: só o Arduino (IoT) envia leituras.
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [RequerPerfil(Usuario.Administrador, Usuario.Manutencao)]
+        public IActionResult AlternarSimulacaoProcessar(bool ligar)
+        {
+            _modo.Definir(ligar);
+
+            TempData["Sucesso"] = ligar
+                ? "Simulação ligada: o sistema passa a usar apenas leituras simuladas."
+                : "Simulação desligada: o sistema passa a receber apenas as leituras do Arduino.";
+
+            return RedirectToAction("PainelOperacionalExibir");
+        }
+
+        private bool PodeAlternarSimulacao()
+        {
+            string? nivel = HttpContext.Session.GetString("nivelAcesso");
+            return nivel == Usuario.Administrador.ToString() || nivel == Usuario.Manutencao.ToString();
         }
 
         // Dados dos gráficos do painel (JSON): média e máximo da frota por tipo de sensor (RF9).

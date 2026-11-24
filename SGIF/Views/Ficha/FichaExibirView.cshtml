@@ -75,7 +75,7 @@ else
                     <tr class="hover @(s.Ativo ?"" : "text-muted")">
                         <td class="font-semibold">@s.Tipo</td>
                         <td>
-                            @s.Modelo
+                            @s.Modelo <span class="text-muted text-sm">#@s.Id</span>
                             @if (!s.Ativo)
                             {
                                 <span class="badge bg-neutral ms-1">Inativo</span>

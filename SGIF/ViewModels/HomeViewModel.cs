@@ -14,6 +14,10 @@ namespace SGIF.Models
         public List<AtivoAtencaoItemViewModel> AtivosEmAtencao { get; set; } = new();
         public List<AlertaItemViewModel> UltimosAlertas { get; set; } = new();
 
+        // Modo das leituras: simulação (true) ou Arduino/IoT (false). O botão só aparece para Administrador e Manutenção.
+        public bool SimulacaoLigada { get; set; }
+        public bool PodeAlternarSimulacao { get; set; }
+
         public int TotalAtivos => TotalLocomotivas + TotalVagoes;
     }
 

@@ -296,6 +296,29 @@ document.addEventListener('click', (e) => {
   botao.querySelectorAll(':scope > span').forEach((icone, i) => icone.classList.toggle('hidden', (i === 0) === mostrar));
 });
 
+// DEMONSTRAÇÃO (tela de Login): clicar em um perfil do card preenche o e-mail e a senha.
+document.addEventListener('click', (e) => {
+  const botao = e.target.closest('[data-demo-email]');
+  if (!botao) return;
+  const email = document.getElementById('Email');
+  const senha = document.getElementById('Senha');
+  if (!email || !senha) return;
+  email.value = botao.dataset.demoEmail;
+  senha.value = botao.dataset.demoSenha;
+  [email, senha].forEach((campo) => campo.dispatchEvent(new Event('input', { bubbles: true })));
+  document.querySelectorAll('[data-demo-email]').forEach((b) => b.setAttribute('aria-pressed', String(b === botao)));
+  document.querySelector('.acesso-form button[type="submit"]')?.focus();
+});
+
+// Prévia dos portfólios (página Equipe): a página é carregada em tamanho de desktop (1280 px) e reduzida para caber no cartão.
+const LARGURA_PREVIA = 1280;
+const previas = document.querySelectorAll('[data-equipe-previa]');
+if (previas.length) {
+  const ajustarEscala = (el) => el.style.setProperty('--escala', String(el.clientWidth / LARGURA_PREVIA));
+  const observador = new ResizeObserver((entradas) => entradas.forEach((entrada) => ajustarEscala(entrada.target)));
+  previas.forEach((el) => { ajustarEscala(el); observador.observe(el); });
+}
+
 // Mensagens (toast) ficam sempre acima do rodapé: quando o rodapé aparece na tela, o toast sobe junto.
 function posicionarToasts() {
   const toast = document.querySelector('.toast');

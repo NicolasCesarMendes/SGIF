@@ -21,13 +21,19 @@ namespace SGIF.Models
     {
         public const string Temperatura = "Temperatura";
         public const string Vibracao = "Vibracao";
+        public const string Pulsos = "Pulsos";
 
-        public static readonly string[] Todos = { Temperatura, Vibracao };
+        public static readonly string[] Todos = { Temperatura, Vibracao, Pulsos };
 
         // Nome para exibir na tela
         public static string Nome(string tipo)
         {
-            return tipo == Vibracao ? "Vibração" : tipo;
+            return tipo switch
+            {
+                Vibracao => "Vibração",
+                Pulsos => "Vibração por pulsos",
+                _ => tipo
+            };
         }
 
         // Unidade de medida exibida junto dos valores (ajuste aqui se o dataset usar outra)
@@ -37,6 +43,7 @@ namespace SGIF.Models
             {
                 Temperatura => "°C",
                 Vibracao => "mm/s",
+                Pulsos => "pulsos/janela",
                 _ => ""
             };
         }

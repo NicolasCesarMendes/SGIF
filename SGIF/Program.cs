@@ -25,6 +25,8 @@ builder.Services.AddSession(options =>
     options.Cookie.IsEssential = true;
 });
 
+builder.Services.AddSingleton<BloqueioLogin>();
+
 // Classes de acesso a dados
 builder.Services.AddScoped<Usuarios>();
 builder.Services.AddScoped<Trens>();
@@ -40,7 +42,11 @@ builder.Services.AddScoped<ProcessadorLeituras>();
 // Análises (gráficos, tendências, anomalias, risco) e cache curto para o plano de Manutenção
 builder.Services.AddScoped<AnaliseSensores>();
 builder.Services.AddMemoryCache();
+// Modo atual (simulação ou Arduino). Os dois serviços ficam sempre ligados e só o modo escolhido trabalha;
+// o botão do Painel Operacional troca o modo sem reiniciar.
+builder.Services.AddSingleton<ModoSimulacao>();
 builder.Services.AddHostedService<SimuladorLeituras>();
+builder.Services.AddHostedService<LeitorArduino>();
 
 var app = builder.Build();
 

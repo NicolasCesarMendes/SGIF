@@ -23,6 +23,38 @@
     </p>
 </div>
 
+@if (Model.PodeAlternarSimulacao)
+{
+    <div class="card card-border bg-base-100 mb-6">
+        <div class="card-body flex-row flex-wrap items-center justify-between gap-3 p-4">
+            <div>
+                <p class="font-semibold">
+                    Origem das leituras:
+                    @if (Model.SimulacaoLigada)
+                    {
+                        <span class="badge badge-warning ml-1">Simulação</span>
+                    }
+                    else
+                    {
+                        <span class="badge badge-success ml-1">Arduino (IoT)</span>
+                    }
+                </p>
+                <p class="text-sm text-muted">
+                    @(Model.SimulacaoLigada
+                        ? "Somente leituras simuladas estão sendo geradas. Desligue para receber os dados do Arduino."
+                        : "Somente os dados do Arduino estão sendo gravados. Ligue para voltar à simulação.")
+                </p>
+            </div>
+            <form asp-controller="Home" asp-action="AlternarSimulacaoProcessar" method="post">
+                <input type="hidden" name="ligar" value="@((!Model.SimulacaoLigada).ToString().ToLower())" />
+                <button type="submit" class="btn @(Model.SimulacaoLigada ? "btn-outline" : "btn-primary")">
+                    @(Model.SimulacaoLigada ? "Desligar simulação" : "Ligar simulação")
+                </button>
+            </form>
+        </div>
+    </div>
+}
+
 <div id="regiao-painel">
     <div class="grid grid-cols-1 gap-4 min-[640px]:grid-cols-2 min-[960px]:grid-cols-4">
         @foreach (var i in indicadores)

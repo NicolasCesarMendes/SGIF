@@ -4,9 +4,9 @@
     var integrantes = new[]
     {
         (Nome: "Enzo Tavares da Silva", Funcao: "Login e protótipos de interface", Url: "https://enzotavares-333.github.io/Portifolio_Pessoal/"),
-        (Nome: "Nícolas César Rodrigues Mendes", Funcao: "Escopo, requisitos e backlog", Url: ""),
-        (Nome: "Raquel Castilheiro Palma Gonçalves", Funcao: "Contexto, propósito e perspectiva do produto", Url: ""),
-        (Nome: "Yann Freire Soares de Araujo", Funcao: "Diagramas de casos de uso", Url: ""),
+        (Nome: "Nícolas César Rodrigues Mendes", Funcao: "Escopo, requisitos e backlog", Url: "https://nicolascesarmendes.github.io/atividade-pagina-pessoal/"),
+        (Nome: "Raquel Castilheiro Palma Gonçalves", Funcao: "Contexto, propósito e perspectiva do produto", Url: "https://raquelcastilheiro.github.io/portfolio/"),
+        (Nome: "Yann Freire Soares de Araujo", Funcao: "Diagramas de casos de uso", Url: "https://yartohz.github.io/Portif-lio/"),
     };
 }
 
@@ -16,6 +16,18 @@
     @foreach (var pessoa in integrantes)
     {
         <li class="card card-border bg-base-100">
+            @if (!string.IsNullOrWhiteSpace(pessoa.Url))
+            {
+                @* Prévia: a própria página pessoal em miniatura (iframe sem interação); o clique abre o portfólio em nova aba *@
+                <a href="@pessoa.Url" target="_blank" rel="noopener noreferrer" class="equipe-previa" data-equipe-previa aria-label="Abrir portfólio de @pessoa.Nome (nova aba)">
+                    <iframe src="@pessoa.Url" title="Prévia do portfólio de @pessoa.Nome" loading="lazy" tabindex="-1" aria-hidden="true"
+                            referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin"></iframe>
+                </a>
+            }
+            else
+            {
+                <div class="equipe-previa equipe-previa-vazia" aria-hidden="true">Portfólio em breve</div>
+            }
             <div class="card-body">
                 <h2 class="text-xl">@pessoa.Nome</h2>
                 <p class="text-muted">@pessoa.Funcao</p>

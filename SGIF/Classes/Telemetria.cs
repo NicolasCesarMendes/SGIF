@@ -101,6 +101,7 @@ namespace SGIF.Classes
         private readonly IServiceScopeFactory _escopos;
         private readonly IConfiguration _config;
         private readonly ILogger<SimuladorLeituras> _logger;
+        private readonly ModoSimulacao _modo;
         private readonly Random _aleatorio = new Random();
         private readonly double _chanceFalha;
 
@@ -114,8 +115,9 @@ namespace SGIF.Classes
             public double AlvoDaFalha;
         }
 
-        public SimuladorLeituras(IServiceScopeFactory escopos, IConfiguration config, ILogger<SimuladorLeituras> logger)
+        public SimuladorLeituras(IServiceScopeFactory escopos, IConfiguration config, ILogger<SimuladorLeituras> logger, ModoSimulacao modo)
         {
+            _modo = modo;
             _escopos = escopos;
             _config = config;
             _logger = logger;
@@ -124,14 +126,9 @@ namespace SGIF.Classes
 
         protected override async Task ExecuteAsync(CancellationToken parada)
         {
-            if (!_config.GetValue<bool>("Simulador:Ativo"))
-            {
-                return;
-            }
-
             int segundos = Math.Max(1, _config.GetValue("Simulador:IntervaloSegundos", 10));
 
-            _logger.LogInformation("Simulador de leituras ligado (uma rodada a cada {Segundos} s).", segundos);
+            _logger.LogInformation("Simulador de leituras pronto (uma rodada a cada {Segundos} s quando o modo simulação estiver ligado).", segundos);
 
             try
             {
@@ -142,7 +139,11 @@ namespace SGIF.Classes
 
                 do
                 {
-                    GerarLeituras();
+                    // Só gera leituras no modo simulação (no modo real quem alimenta é o Arduino)
+                    if (_modo.Ativo)
+                    {
+                        GerarLeituras();
+                    }
                 }
                 while (await relogio.WaitForNextTickAsync(parada));
             }
@@ -227,6 +228,10 @@ namespace SGIF.Classes
                 estado.Valor = Math.Min(estado.Valor, (double)sensor.ValorMaximo.Value);
             }
 
+            if (sensor.Tipo == TiposSensor.Pulsos)
+            {
+                return Math.Round((decimal)Math.Clamp(estado.Valor, 0, ushort.MaxValue));
+            }
             return Math.Round((decimal)estado.Valor, 2);
         }
     }
