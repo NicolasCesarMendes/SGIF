@@ -4,9 +4,11 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Configuration.AddJsonFile(
     "Configuration/SGIFBD.json",
-    optional: false,
+    optional: true,
     reloadOnChange: true
 );
+// Depois do JSON, para as variáveis do Azure terem prioridade sobre ele
+builder.Configuration.AddEnvironmentVariables();
 
 // Add services to the container.
 // O filtro de autenticação roda em todas as actions (exceto as marcadas com [AllowAnonymous])
