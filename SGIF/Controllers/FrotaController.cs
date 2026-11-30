@@ -9,9 +9,11 @@ namespace SGIF.Controllers
     {
         private readonly Locomotivas _locomotivas;
         private readonly Vagoes _vagoes;
+        private readonly Trens _trens;
 
-        public FrotaController(Locomotivas locomotivas, Vagoes vagoes)
+        public FrotaController(Locomotivas locomotivas, Vagoes vagoes, Trens trens)
         {
+            _trens = trens;
             _locomotivas = locomotivas;
             _vagoes = vagoes;
         }
@@ -21,6 +23,9 @@ namespace SGIF.Controllers
         {
             tipo = (tipo == "Locomotiva" || tipo == "Vagao") ? tipo : "Todos";
             estado = (estado != null && FrotaViewModel.Estados.Contains(estado)) ? estado : null;
+
+            // Nome de cada trem (id -> identificação), usado na coluna de detalhes
+            Dictionary<int, string> nomesTrens = _trens.ListarTodos().ToDictionary(t => t.IdTrem, t => t.Identificacao);
 
             FrotaViewModel vm = new FrotaViewModel
             {
@@ -37,7 +42,8 @@ namespace SGIF.Controllers
                     string[] partes =
                     {
                         l.Fabricante ?? "",
-                        l.AnoFabricacao?.ToString() ?? ""
+                        l.AnoFabricacao?.ToString() ?? "",
+                        l.IdTrem.HasValue && nomesTrens.ContainsKey(l.IdTrem.Value) ? "Trem " + nomesTrens[l.IdTrem.Value] : ""
                     };
 
                     vm.Itens.Add(new AtivoItemViewModel
@@ -62,9 +68,11 @@ namespace SGIF.Controllers
                         Id = v.IdVagao,
                         Numero = v.NumeroIdentificacao,
                         Descricao = v.Tipo,
-                        Detalhes = v.Capacidade.HasValue
-                            ? "Capacidade: " + EntradaNumerica.Formatar(v.Capacidade)
-                            : "",
+                        Detalhes = string.Join(" · ", new[]
+                        {
+                            v.Capacidade.HasValue ? "Capacidade: " + EntradaNumerica.Formatar(v.Capacidade) + " t" : "",
+                            v.IdTrem.HasValue && nomesTrens.ContainsKey(v.IdTrem.Value) ? "Trem " + nomesTrens[v.IdTrem.Value] : ""
+                        }.Where(p => p != "")),
                         Estado = v.Status
                     });
                 }
@@ -94,6 +102,7 @@ namespace SGIF.Controllers
                     Numero = v.NumeroIdentificacao,
                     ModeloOuTipo = v.Tipo,
                     Capacidade = v.Capacidade,
+                    Trem = NomeDoTrem(v.IdTrem),
                     Estado = v.Status
                 });
             }
@@ -108,6 +117,7 @@ namespace SGIF.Controllers
                 ModeloOuTipo = l.Modelo,
                 Fabricante = l.Fabricante,
                 AnoFabricacao = l.AnoFabricacao,
+                Trem = NomeDoTrem(l.IdTrem),
                 Estado = l.Status
             });
         }
@@ -133,6 +143,7 @@ namespace SGIF.Controllers
                     vm.Modelo = l.Modelo;
                     vm.Fabricante = l.Fabricante;
                     vm.AnoFabricacao = l.AnoFabricacao;
+                    vm.IdTrem = l.IdTrem;
                     vm.Estado = l.Status;
                 }
                 else
@@ -144,10 +155,12 @@ namespace SGIF.Controllers
                     vm.NumeroIdentificacao = v.NumeroIdentificacao;
                     vm.TipoVagao = v.Tipo;
                     vm.Capacidade = EntradaNumerica.Formatar(v.Capacidade);
+                    vm.IdTrem = v.IdTrem;
                     vm.Estado = v.Status;
                 }
             }
 
+            PreencherTrens(vm);
             return PartialView("_FormAtivo", vm);
         }
 
@@ -177,6 +190,7 @@ namespace SGIF.Controllers
                     l.Modelo = vm.Modelo!.Trim();
                     l.Fabricante = string.IsNullOrWhiteSpace(vm.Fabricante) ? null : vm.Fabricante.Trim();
                     l.AnoFabricacao = vm.AnoFabricacao;
+                    l.IdTrem = vm.IdTrem;
                     l.Status = vm.Estado;
 
                     if (vm.Id > 0)
@@ -199,6 +213,7 @@ namespace SGIF.Controllers
                     v.NumeroIdentificacao = vm.NumeroIdentificacao.Trim();
                     v.Tipo = vm.TipoVagao!.Trim();
                     v.Capacidade = capacidade;
+                    v.IdTrem = vm.IdTrem;
                     v.Status = vm.Estado;
 
                     if (vm.Id > 0)
@@ -277,6 +292,12 @@ namespace SGIF.Controllers
                 ModelState.AddModelError(nameof(vm.Estado), "Estado inválido");
             }
 
+            // O trem é opcional, mas o escolhido precisa existir
+            if (vm.IdTrem.HasValue && _trens.BuscarPorId(vm.IdTrem.Value) == null)
+            {
+                ModelState.AddModelError(nameof(vm.IdTrem), "Trem inválido. Atualize a página.");
+            }
+
             if (vm.Tipo == "Locomotiva")
             {
                 if (string.IsNullOrWhiteSpace(vm.Modelo))
@@ -307,7 +328,19 @@ namespace SGIF.Controllers
         private IActionResult FormComErros(AtivoFormViewModel vm)
         {
             Response.StatusCode = 422;
+            PreencherTrens(vm);
             return PartialView("_FormAtivo", vm);
+        }
+
+        // Trens que aparecem na lista "Trem" do formulário
+        private void PreencherTrens(AtivoFormViewModel vm)
+        {
+            vm.TrensDisponiveis = _trens.ListarTodos();
+        }
+
+        private string? NomeDoTrem(int? idTrem)
+        {
+            return idTrem.HasValue ? _trens.BuscarPorId(idTrem.Value)?.Identificacao : null;
         }
 
         private IActionResult ErroGeral(AtivoFormViewModel vm, string mensagem)

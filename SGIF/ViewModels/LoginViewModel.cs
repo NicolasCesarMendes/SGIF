@@ -11,6 +11,9 @@ namespace SGIF.Models
 
         [Required(ErrorMessage = "A senha é obrigatória")]
         public string Senha { get; set; } = string.Empty;
+
+        // Caixa "Manter-me conectado"
+        public bool ManterConectado { get; set; }
     }
 
     // Autocadastro (RF14): a conta sempre nasce como Funcionário.

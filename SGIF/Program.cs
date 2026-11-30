@@ -26,6 +26,7 @@ builder.Services.AddSession(options =>
 });
 
 builder.Services.AddSingleton<BloqueioLogin>();
+builder.Services.AddSingleton<LembrarLogin>();   // "Manter-me conectado"
 
 // Classes de acesso a dados
 builder.Services.AddScoped<Usuarios>();

@@ -23,6 +23,12 @@ namespace SGIF.Classes
 
             HttpContext http = context.HttpContext;
 
+            // Sem sessão, mas com "Manter-me conectado": refaz a sessão pelo cookie
+            if (string.IsNullOrEmpty(http.Session.GetString("idUsuario")))
+            {
+                http.RequestServices.GetRequiredService<LembrarLogin>().Restaurar(http);
+            }
+
             if (!int.TryParse(http.Session.GetString("idUsuario"), out int idUsuario))
             {
                 context.Result = new RedirectToActionResult("LoginExibir", "Login", null);
@@ -36,6 +42,7 @@ namespace SGIF.Classes
             if (usuario == null || !usuario.Ativo)
             {
                 http.Session.Clear();
+                http.RequestServices.GetRequiredService<LembrarLogin>().Esquecer(http);
                 context.Result = new RedirectToActionResult("LoginExibir", "Login", null);
                 return;
             }

@@ -40,6 +40,7 @@ namespace SGIF.Models
         public string? Fabricante { get; set; }
         public int? AnoFabricacao { get; set; }
         public decimal? Capacidade { get; set; }
+        public string? Trem { get; set; }
         public string Estado { get; set; } = string.Empty;
     }
 
@@ -65,6 +66,10 @@ namespace SGIF.Models
 
         [Range(1800, 2100, ErrorMessage = "Informe um ano válido")]
         public int? AnoFabricacao { get; set; }
+
+        // Trem ao qual o ativo pertence (opcional; vazio = sem trem)
+        public int? IdTrem { get; set; }
+        public List<Trem> TrensDisponiveis { get; set; } = new();
 
         // Campos do vagão
         [StringLength(100, ErrorMessage = "Máximo de 100 caracteres")]

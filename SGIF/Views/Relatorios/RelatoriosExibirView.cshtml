@@ -76,6 +76,14 @@
     </div>
 </form>
 
+@* Gráficos: do ativo escolhido no filtro ou, sem ativo, da frota inteira (mesmos gráficos do Painel). *@
+@{
+    var graficos = Model.IdAtivo.HasValue
+        ? new GraficosViewModel { Url = Url.Action("Serie", "Ficha", new { tipo = Model.TipoAtivo, id = Model.IdAtivo })!, Titulo = "Gráficos do ativo selecionado", Tipo = Model.TipoSensor ?? "" }
+        : new GraficosViewModel { Url = Url.Action("Serie", "Home")!, Titulo = "Gráficos da frota", Tipo = Model.TipoSensor ?? "" };
+}
+<partial name="_Graficos" model="graficos" />
+
 <!-- Alertas no período -->
 <h2 class="text-lg">Alertas no período</h2>
 <div class="grid grid-cols-12 gap-2 mb-4">

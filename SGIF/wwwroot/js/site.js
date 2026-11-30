@@ -88,7 +88,7 @@ const componentes = {
 
   // Gráficos de linha (SVG) da média e do máximo da frota, a partir do JSON de /Home/Serie
   graficos: {
-    props: ['url'],
+    props: ['url', 'tipo'],
     setup(props) {
       const periodos = [['1h', 'Última hora'], ['24h', '24 horas'], ['7d', '7 dias'], ['30d', '30 dias']];
       const periodo = ref('24h');
@@ -101,7 +101,9 @@ const componentes = {
           const r = await fetch(`${props.url}?periodo=${periodo.value}`, { credentials: 'same-origin' });
           if (r.redirected) return (location.href = r.url);
           if (!r.ok) throw new Error();
-          series.value = (await r.json()).series;
+          const json = await r.json();
+          // /Home/Serie devolve "series" (frota); /Ficha/Serie devolve "sensores" (um ativo)
+          series.value = (json.series ?? json.sensores ?? []).filter((s) => !props.tipo || s.tipo === props.tipo);
           erro.value = '';
         } catch {
           erro.value = 'Não foi possível carregar os gráficos agora.';
@@ -118,9 +120,10 @@ const componentes = {
       const FORMATO = { '1h': { hour: '2-digit', minute: '2-digit' }, '24h': { hour: '2-digit', minute: '2-digit' }, '7d': { day: '2-digit', month: '2-digit', hour: '2-digit' }, '30d': { day: '2-digit', month: '2-digit' } };
       const hora = (t) => new Date(t).toLocaleString('pt-BR', FORMATO[periodo.value]).replace(',', '') + (periodo.value === '7d' ? 'h' : '');
 
-      const graficos = computed(() => series.value.map((s) => {
+      // Sensor sem leituras no período (ex.: inativo) não ganha gráfico nem espaço reservado
+      const graficos = computed(() => series.value.filter((s) => s.pontos.length).map((s) => {
         const pts = s.pontos.map((p) => ({ t: new Date(p.inicio).getTime(), media: p.media, max: p.maximo }));
-        const base = { tipo: s.tipo, nome: s.nome, unidade: s.unidade };
+        const base = { chave: s.id ?? s.tipo, nome: s.nome, unidade: s.unidade, rotulo: s.modelo ? `${s.nome} · ${s.modelo}` : s.nome };
         if (!pts.length) return base;
 
         const t0 = pts[0].t, t1 = pts[pts.length - 1].t;
@@ -128,7 +131,7 @@ const componentes = {
         const folga = (hi - lo || 1) * 0.1;
         lo -= folga; hi += folga;
 
-        const x = (t) => PX + ((t - t0) / (t1 - t0 || 1)) * (W - PX - 16);
+        const x = (t) => pts.length === 1 ? W / 2 : PX + ((t - t0) / (t1 - t0 || 1)) * (W - PX - 16);
         const y = (v) => H - PY - ((v - lo) / (hi - lo)) * (H - PY * 2 - 18);
         const linha = (k) => pts.map((p) => `${x(p.t).toFixed(1)},${y(p[k]).toFixed(1)}`).join(' ');
 
@@ -137,7 +140,9 @@ const componentes = {
           linhaMedia: linha('media'),
           linhaMax: linha('max'),
           marcas: [lo, (lo + hi) / 2, hi].map((v) => ({ y: +y(v).toFixed(1), rotulo: numero(v) })),
-          eixoX: [0, 0.25, 0.5, 0.75, 1].map((f) => ({ x: +x(t0 + f * (t1 - t0)).toFixed(1), rotulo: hora(t0 + f * (t1 - t0)), ancora: f === 0 ? 'start' : f === 1 ? 'end' : 'middle' })),
+          // um único ponto (sensor novo): sem linha, só dois pontos (média e máximo) e um rótulo de horário
+          pontoUnico: pts.length === 1 ? { x: +x(t0).toFixed(1), media: +y(pts[0].media).toFixed(1), max: +y(pts[0].max).toFixed(1) } : null,
+          eixoX: (pts.length === 1 ? [0] : [0, 0.25, 0.5, 0.75, 1]).map((f) => ({ x: +x(t0 + f * (t1 - t0)).toFixed(1), rotulo: hora(t0 + f * (t1 - t0)), ancora: pts.length === 1 ? 'middle' : f === 0 ? 'start' : f === 1 ? 'end' : 'middle' })),
           ultima: numero(pts[pts.length - 1].media),
           maxima: numero(Math.max(...pts.map((p) => p.max))),
           tabela: pts.map((p) => ({ t: p.t, rotulo: hora(p.t), media: numero(p.media), max: numero(p.max) })),
@@ -153,9 +158,19 @@ const componentes = {
 // during setup, modal forms and confirmation buttons must remain usable.
 iniciarModais();
 
+// Botão de tema: alterna entre claro (sgif) e escuro (sgif-escuro) e lembra a escolha neste navegador.
+document.addEventListener('click', (evento) => {
+  const botao = evento.target.closest('[data-alternar-tema]');
+  if (!botao) return;
+  const novo = document.documentElement.getAttribute('data-theme') === 'sgif-escuro' ? 'sgif' : 'sgif-escuro';
+  document.documentElement.setAttribute('data-theme', novo);
+  try { localStorage.setItem('sgif-tema', novo); } catch (e) { /* sem armazenamento: vale só nesta página */ }
+});
+
+
 document.querySelectorAll('[data-vue]').forEach((el) => {
   const { vue, ...props } = el.dataset;
-  createApp(componentes[vue], props).mount(el);
+  try { createApp(componentes[vue], props).mount(el); } catch (e) { console.error('Falha ao montar o widget', vue, e); }
 });
 function mensagemDe(resposta, padrao) {
   return resposta.text().then((texto) => {
@@ -330,12 +345,3 @@ function posicionarToasts() {
 window.addEventListener('scroll', posicionarToasts, { passive: true });
 window.addEventListener('resize', posicionarToasts);
 document.addEventListener('DOMContentLoaded', posicionarToasts);
-
-// Botão de tema: alterna entre claro (sgif) e escuro (sgif-escuro) e lembra a escolha neste navegador.
-document.addEventListener('click', (evento) => {
-  const botao = evento.target.closest('[data-alternar-tema]');
-  if (!botao) return;
-  const novo = document.documentElement.getAttribute('data-theme') === 'sgif-escuro' ? 'sgif' : 'sgif-escuro';
-  document.documentElement.setAttribute('data-theme', novo);
-  try { localStorage.setItem('sgif-tema', novo); } catch (e) { /* sem armazenamento: vale só nesta página */ }
-});

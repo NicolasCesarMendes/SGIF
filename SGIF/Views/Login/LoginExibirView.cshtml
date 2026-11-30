@@ -48,6 +48,11 @@
                     <span asp-validation-for="Senha" class="erro"></span>
                 </div>
 
+                <label class="acesso-lembrar">
+                    <input asp-for="ManterConectado" type="checkbox" class="checkbox checkbox-sm checkbox-primary" />
+                    <span>Manter-me conectado</span>
+                </label>
+
                 <button type="submit" class="btn btn-primary mt-6 w-full">Entrar <partial name="_Icone" model='"arrowRight"' /></button>
             </form>
 

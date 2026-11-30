@@ -9,7 +9,7 @@
         Os alertas são gerados automaticamente pelo sistema a partir das leituras dos sensores. Críticos primeiro; alertas resolvidos ficam no fim da fila.
         <span class="text-muted text-sm" data-vue="atualizacao" data-regiao="regiao-alertas" data-segundos="5">
             <span v-text="status"></span>
-            <button type="button" class="btn btn-ghost btn-sm" v-on:click="alternar" v-text="pausado ? 'Retomar' : 'Pausar'">Pausar</button>
+            <button type="button" class="btn btn-ghost btn-sm" v-on:click="alternar">{{ pausado ? 'Retomar' : 'Pausar' }}</button>
         </span>
     </span>
 </div>

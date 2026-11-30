@@ -16,11 +16,13 @@ namespace SGIF.Controllers
         private readonly Sensores _sensores;
         private readonly Leituras _leituras;
         private readonly Alertas _alertas;
+        private readonly Trens _trens;
         private readonly AnaliseSensores _analise;
 
         public FichaController(Locomotivas locomotivas, Vagoes vagoes, Sensores sensores, Leituras leituras, Alertas alertas,
-                               AnaliseSensores analise)
+                               AnaliseSensores analise, Trens trens)
         {
+            _trens = trens;
             _locomotivas = locomotivas;
             _vagoes = vagoes;
             _sensores = sensores;
@@ -64,6 +66,7 @@ namespace SGIF.Controllers
                 vm.Detalhes.Add(("Modelo", l.Modelo));
                 vm.Detalhes.Add(("Fabricante", l.Fabricante ?? "-"));
                 vm.Detalhes.Add(("Ano de fabricação", l.AnoFabricacao?.ToString() ?? "-"));
+                vm.Detalhes.Add(("Trem", NomeDoTrem(l.IdTrem)));
 
                 sensores = _sensores.ListarPorLocomotiva(id);
             }
@@ -79,7 +82,8 @@ namespace SGIF.Controllers
                 vm.Numero = v.NumeroIdentificacao;
                 vm.Estado = v.Status;
                 vm.Detalhes.Add(("Tipo", v.Tipo));
-                vm.Detalhes.Add(("Capacidade", v.Capacidade.HasValue ? EntradaNumerica.Formatar(v.Capacidade) : "-"));
+                vm.Detalhes.Add(("Capacidade", v.Capacidade.HasValue ? EntradaNumerica.Formatar(v.Capacidade) + " t" : "-"));
+                vm.Detalhes.Add(("Trem", NomeDoTrem(v.IdTrem)));
 
                 sensores = _sensores.ListarPorVagao(id);
             }
@@ -204,6 +208,11 @@ namespace SGIF.Controllers
         }
 
         // ---------- Auxiliares ----------
+
+        private string NomeDoTrem(int? idTrem)
+        {
+            return idTrem.HasValue ? _trens.BuscarPorId(idTrem.Value)?.Identificacao ?? "-" : "Sem trem";
+        }
 
         private IActionResult AtivoNaoEncontrado()
         {

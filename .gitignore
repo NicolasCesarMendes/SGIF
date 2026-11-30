@@ -4,3 +4,4 @@ obj/
 *.user
 *.suo
 SGIF/node_modules/
+SGIF/iot-nuvem.ps1

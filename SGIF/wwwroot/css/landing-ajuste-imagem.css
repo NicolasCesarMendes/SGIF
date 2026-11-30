@@ -75,3 +75,29 @@
 .conta-coluna { display: flex; flex-direction: column; }
 .conta-coluna > form { display: flex; flex: 1; flex-direction: column; }
 .conta-coluna > form > button[type="submit"] { margin-top: auto; align-self: flex-start; }
+
+/* Login: caixa "Manter-me conectado". */
+.acesso-lembrar { display: flex; align-items: center; gap: 0.5rem; margin-top: 1rem; font-size: 0.875rem; cursor: pointer; }
+
+/* Menu hambúrguer (mobile): nome, perfil e e-mail em linhas separadas; "Minha conta" com mais espaço. */
+.menu-usuario-mobile { display: flex; flex-direction: column; gap: 0.15rem; word-break: break-all; }
+.menu-minha-conta { margin-top: 0.5rem; margin-bottom: 0.5rem; }
+.menu-minha-conta > a { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+
+/* Ficha do ativo: "Rótulo: valor" com o rótulo em negrito, bem junto do valor. */
+.ficha-info { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0.6rem 2rem; margin: 0; }
+.ficha-info > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem; }
+.ficha-info dt { font-weight: 700; }
+.ficha-info dd { margin: 0; }
+
+/* Asterisco de campo obrigatório: espaço maior entre o texto do rótulo e o "*". */
+label .text-error[aria-hidden="true"] { margin-left: 0.35rem; }
+
+/* "Sobre o projeto": espaço entre os cards de "Como o sistema funciona por dentro". */
+.sobre-cards { display: flex; flex-direction: column; gap: 1.5rem; }
+
+/* Cards com borda colorida (Manutenção, Relatórios, Painel): o fundo também ganha a cor, nos dois temas. */
+.card.border-error,   .stats.border-error   { background-color: color-mix(in oklab, var(--color-error) 14%, var(--color-base-100)); }
+.card.border-warning, .stats.border-warning { background-color: color-mix(in oklab, var(--color-warning) 18%, var(--color-base-100)); }
+.card.border-info,    .stats.border-info    { background-color: color-mix(in oklab, var(--color-info) 14%, var(--color-base-100)); }
+.card.border-success, .stats.border-success { background-color: color-mix(in oklab, var(--color-success) 14%, var(--color-base-100)); }

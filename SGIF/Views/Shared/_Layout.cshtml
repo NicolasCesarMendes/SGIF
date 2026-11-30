@@ -32,6 +32,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="SGIF: monitoramento de locomotivas e vagões, alertas e manutenção preditiva." />
     <title>@ViewData["Title"] - SGIF</title>
+    <link rel="icon" type="image/svg+xml" href="~/favicon.svg" />
+    <link rel="icon" sizes="any" href="~/favicon.ico" />
+    <link rel="apple-touch-icon" href="~/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -111,8 +114,8 @@
                             {
                                 <li><a asp-controller="@item.Controller" asp-action="@item.Action" aria-current="@(Ativo(item.Controller, item.Action) ? "page" : null)" class="text-muted aria-[current=page]:bg-base-300/60 aria-[current=page]:font-semibold aria-[current=page]:text-base-content">@item.Texto</a></li>
                             }
-                            <li class="mt-2 border-t border-base-300 px-3 pt-3 text-sm text-muted">@nome · @Usuario.NomePerfil(nivel)@if (!string.IsNullOrEmpty(emailLogado)) { <br />@emailLogado }</li>
-                            <li><a href="#perfil" data-modal-url="@Url.Action("Modal", "Conta")" data-modal-grande><partial name="_Icone" model='"user"' /> Minha conta</a></li>
+                            <li class="menu-usuario-mobile mt-2 border-t border-base-300 px-3 pt-3 text-sm text-muted"><span class="font-semibold text-base-content">@nome</span><span>@Usuario.NomePerfil(nivel)</span>@if (!string.IsNullOrEmpty(emailLogado)) { <span>@emailLogado</span> }</li>
+                            <li class="menu-minha-conta"><a href="#perfil" data-modal-url="@Url.Action("Modal", "Conta")" data-modal-grande><partial name="_Icone" model='"user"' /> Minha conta</a></li>
                             <li><button type="button" data-alternar-tema><span class="tema-lua"><partial name="_Icone" model='"moon"' /></span><span class="tema-sol"><partial name="_Icone" model='"sun"' /></span> Alternar tema</button></li>
                             <li><form asp-controller="Login" asp-action="SairProcessar" method="post" class="p-0"><button type="submit" class="w-full px-3 py-2 text-left text-primary underline">Sair</button></form></li>
                         </ul>

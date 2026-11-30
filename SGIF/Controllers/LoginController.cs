@@ -12,17 +12,19 @@ namespace SGIF.Controllers
     {
         private readonly Usuarios _usuarios;
         private readonly BloqueioLogin _bloqueio;
+        private readonly LembrarLogin _lembrar;
 
-        public LoginController(Usuarios usuarios, BloqueioLogin bloqueio)
+        public LoginController(Usuarios usuarios, BloqueioLogin bloqueio, LembrarLogin lembrar)
         {
             _usuarios = usuarios;
             _bloqueio = bloqueio;
+            _lembrar = lembrar;
         }
 
         public IActionResult LoginExibir()
         {
-            // Quem já está logado vai direto para a Tela Inicial
-            if (!string.IsNullOrEmpty(HttpContext.Session.GetString("idUsuario")))
+            // Quem já está logado (ou marcou "Manter-me conectado") vai direto para a Tela Inicial
+            if (!string.IsNullOrEmpty(HttpContext.Session.GetString("idUsuario")) || _lembrar.Restaurar(HttpContext))
             {
                 return RedirectToAction("PainelOperacionalExibir", "Home");
             }
@@ -125,6 +127,10 @@ namespace SGIF.Controllers
                         HttpContext.Session.SetString("email", usuario.Email);
                         HttpContext.Session.SetString("nivelAcesso", usuario.NivelAcesso.ToString());
 
+                        // "Manter-me conectado": cookie protegido; sem a marcação, remove qualquer cookie antigo
+                        if (vm.ManterConectado) _lembrar.Lembrar(HttpContext, usuario.IdUsuario);
+                        else _lembrar.Esquecer(HttpContext);
+
                         // Depois de entrar, vai sempre à Tela Inicial
                         return RedirectToAction("PainelOperacionalExibir", "Home");
                     }
@@ -150,6 +156,7 @@ namespace SGIF.Controllers
         public IActionResult SairProcessar()
         {
             HttpContext.Session.Clear();
+            _lembrar.Esquecer(HttpContext);
 
             return RedirectToAction("LoginExibir");
         }

@@ -17,21 +17,26 @@
     <span class="badge @classeEstado">@FrotaViewModel.NomeEstado(Model.Estado)</span>
     <span class="text-muted text-sm" data-vue="atualizacao" data-regiao="regiao-ficha" data-segundos="5">
         <span v-text="status"></span>
-        <button type="button" class="btn btn-ghost btn-sm" v-on:click="alternar" v-text="pausado ? 'Retomar' : 'Pausar'">Pausar</button>
+        <button type="button" class="btn btn-ghost btn-sm" v-on:click="alternar">{{ pausado ? 'Retomar' : 'Pausar' }}</button>
     </span>
 </div>
 
 <div class="card card-border bg-base-100 mb-4">
     <div class="card-body">
-        <dl class="grid grid-cols-12 mb-0">
+        <dl class="ficha-info">
             @foreach (var (rotulo, valor) in Model.Detalhes)
             {
-                <dt class="col-span-6 md:col-span-3">@rotulo</dt>
-                <dd class="col-span-6 md:col-span-3">@valor</dd>
+                <div><dt>@rotulo:</dt><dd>@valor</dd></div>
             }
         </dl>
     </div>
 </div>
+
+@* Gráficos do ativo (Vue): lêem /Ficha/Serie e se atualizam junto com a ficha. Fora de #regiao-ficha de propósito. *@
+@if (Model.Sensores.Count > 0)
+{
+    <partial name="_Graficos" model='new GraficosViewModel { Url = Url.Action("Serie", "Ficha", new { tipo = Model.Tipo, id = Model.Id })!, Titulo = "Temperatura e vibração do ativo" }' />
+}
 
 <!-- Sensores, leituras e alertas se atualizam sozinhos a cada 5 segundos. -->
 <div id="regiao-ficha">

@@ -61,11 +61,23 @@
             </div>
 
             <div class="mb-3">
-                <label asp-for="Capacidade" class="label font-medium text-sm">Capacidade</label>
+                <label asp-for="Capacidade" class="label font-medium text-sm">Capacidade (toneladas)</label>
                 <input asp-for="Capacidade" class="input w-full" inputmode="decimal" placeholder="Exemplo: 50,5" oninput="this.value = this.value.replace(/[^0-9.,]/g, '')" />
                 <span asp-validation-for="Capacidade" class="text-error text-sm"></span>
             </div>
         }
+
+        <div class="mb-3">
+            <label asp-for="IdTrem" class="label font-medium text-sm">Trem</label>
+            <select asp-for="IdTrem" class="select w-full">
+                <option value="">Sem trem</option>
+                @foreach (Trem trem in Model.TrensDisponiveis)
+                {
+                    <option value="@trem.IdTrem" selected="@(Model.IdTrem == trem.IdTrem)">@trem.Identificacao</option>
+                }
+            </select>
+            <span asp-validation-for="IdTrem" class="text-error text-sm"></span>
+        </div>
 
         <div class="mb-1">
             <label asp-for="Estado" class="label font-medium text-sm">Estado<span class="text-error" aria-hidden="true"> *</span></label>
