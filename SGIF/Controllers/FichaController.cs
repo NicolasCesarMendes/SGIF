@@ -139,6 +139,7 @@ namespace SGIF.Controllers
         // Dados dos gráficos da Ficha (JSON), um bloco por sensor: pontos do período, limites, tendência e
         // anomalias (RF8, RF9, RF10, RF13). A tela só desenha o que vem daqui.
         // Exemplo: /Ficha/Serie?tipo=Locomotiva&id=1&periodo=24h
+        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Serie(string tipo, int id, string? periodo)
         {
             bool locomotiva = tipo != "Vagao";

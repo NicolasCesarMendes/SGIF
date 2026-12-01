@@ -101,3 +101,7 @@ label .text-error[aria-hidden="true"] { margin-left: 0.35rem; }
 .card.border-warning, .stats.border-warning { background-color: color-mix(in oklab, var(--color-warning) 18%, var(--color-base-100)); }
 .card.border-info,    .stats.border-info    { background-color: color-mix(in oklab, var(--color-info) 14%, var(--color-base-100)); }
 .card.border-success, .stats.border-success { background-color: color-mix(in oklab, var(--color-success) 14%, var(--color-base-100)); }
+
+/* Gráficos: ponto único (sensor com leituras em uma só faixa de tempo). */
+.ponto-media { fill: var(--color-primary); }
+.ponto-max { fill: var(--color-warning); }

@@ -98,7 +98,10 @@ const componentes = {
 
       async function carregar() {
         try {
-          const r = await fetch(`${props.url}?periodo=${periodo.value}`, { credentials: 'same-origin' });
+          // A URL pode já ter parâmetros (ex.: /Ficha/Serie/1?tipo=Locomotiva): o período é acrescentado com URL, sem um segundo "?"
+          const url = new URL(props.url, location.origin);
+          url.searchParams.set('periodo', periodo.value);
+          const r = await fetch(url, { credentials: 'same-origin' });
           if (r.redirected) return (location.href = r.url);
           if (!r.ok) throw new Error();
           const json = await r.json();

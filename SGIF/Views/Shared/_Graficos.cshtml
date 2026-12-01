@@ -35,12 +35,13 @@
                         </g>
                         <text v-for="e in g.eixoX" v-bind:key="e.x" class="fill-current font-mono text-[11px] text-muted" v-bind:x="e.x" y="238" v-bind:text-anchor="e.ancora">{{ e.rotulo }}</text>
                         <g v-if="g.pontoUnico">
-                            <circle class="fill-warning" r="4" v-bind:cx="g.pontoUnico.x" v-bind:cy="g.pontoUnico.max" />
-                            <circle class="fill-primary" r="4" v-bind:cx="g.pontoUnico.x" v-bind:cy="g.pontoUnico.media" />
+                            <circle class="ponto-max" r="4" v-bind:cx="g.pontoUnico.x" v-bind:cy="g.pontoUnico.max" />
+                            <circle class="ponto-media" r="4" v-bind:cx="g.pontoUnico.x" v-bind:cy="g.pontoUnico.media" />
                         </g>
                         <polyline class="stroke-warning" fill="none" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round" v-bind:points="g.linhaMax" />
                         <polyline class="stroke-primary" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" v-bind:points="g.linhaMedia" />
                     </svg>
+                    <p v-if="g.pontoUnico" class="mt-2 text-sm text-muted">Há leituras em apenas uma faixa de tempo deste período, por isso aparecem só pontos. A linha surge quando houver leituras em mais de uma faixa; trocar o período não muda o gráfico enquanto todas as leituras couberem numa faixa só.</p>
                     <div class="sr-only">
                         <table>
                             <caption>{{ g.rotulo }} em {{ g.unidade }}</caption>
